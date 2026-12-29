@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>בדרך ל-100 | שיעורים פתוחים בחינם וקורסי הכנה לאוניברסיטה הפתוחה</title>
-  <meta name="description" content="שיעורי וידאו פתוחים בחינם בכל קורס (ללא הרשמה) לצד קורסים מוקלטים מלאים ב-349 ₪ עם פתרונות מבחני אמת לאוניברסיטה הפתוחה: פייתון 20605/20606, בדיקת תוכנה 20946 ואבטחת מידע 20940." />
+  <meta name="description" content="סיכום ותרגול חינם, שיעורים פתוחים לצפייה בחינם וקורסים מוקלטים מלאים לאוניברסיטה הפתוחה: פייתון 20605/20606, בדיקת תוכנה 20946 ואבטחת מידע 20940." />
   <meta property="og:title" content="בדרך ל-100 | שיעורים פתוחים בחינם וקורסי הכנה לאוניברסיטה הפתוחה" />
-  <meta property="og:description" content="שיעורים פתוחים בחינם בכל קורס, 152 שיעורי וידאו ופתרון 11 מבחני אמת לפייתון 20605/20606, בדיקת תוכנה 20946 ואבטחת מידע 20940 · מ-349 ₪ חד־פעמי." />
+  <meta property="og:description" content="מתחילים בחינם: סיכום, תרגול ושיעורים פתוחים לפייתון 20605/20606, בדיקת תוכנה 20946 ואבטחת מידע 20940." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ishay-abakeev.github.io/courses/" />
   <meta property="og:image" content="https://drive.google.com/thumbnail?id=1Tdq9TaTN4Wn6ssIhwvJovRr6bJ72qQSw&sz=w1200" />
@@ -28,686 +28,352 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --font-he: 'Heebo', system-ui, -apple-system, sans-serif;
-      --font-en: 'Inter', 'Heebo', system-ui, sans-serif;
-    }
-    html { scroll-behavior: smooth; font-family: var(--font-he); }
-    body { font-family: var(--font-he); background-color: #f8fafc; color: #0f172a; }
-    .font-num { font-family: var(--font-en); }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .player-sticky {
-      position: sticky;
-      top: 56px;
-      z-index: 25;
-    }
-    #player-wrapper:fullscreen,
-    #player-wrapper:-webkit-full-screen {
-      width: 100vw !important;
-      height: 100vh !important;
-      border-radius: 0 !important;
-      background: #000 !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    #player-wrapper:fullscreen .player-aspect,
-    #player-wrapper:-webkit-full-screen .player-aspect,
-    #player-wrapper.player-pseudo-fs .player-aspect {
-      padding-top: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-    }
-    #player-wrapper.player-pseudo-fs {
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 70 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      border-radius: 0 !important;
-      border: 0 !important;
-      background: #000 !important;
-    }
-    @media (min-width: 1024px) {
-      .player-sticky { position: static; }
-    }
-    .modal-backdrop {
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px);
-    }
-    .fade-in { animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* ===== Unified design system ===== */
-    :root {
-      --ink: #0f172a; --muted: #475569; --line: #e2e8f0;
-      --accent: #059669; --accent-dark: #047857; --accent-soft: #ecfdf5;
-      --radius: 18px; --shadow: 0 10px 30px rgba(15,23,42,.08);
-      --shadow-lg: 0 24px 50px rgba(15,23,42,.16);
-    }
-    body { background: #f6f8f7; }
-    h1, h2, h3 { letter-spacing: -0.01em; }
-    section { scroll-margin-top: 84px; }
-    .hero-free-chip {
-      display: inline-flex; align-items: center; gap: .35rem;
-      padding: .45rem .8rem; border-radius: 999px;
-      background: rgba(16,185,129,.16); border: 1px solid rgba(52,211,153,.45);
-      color: #a7f3d0; font-size: .82rem; font-weight: 800;
-    }
-    .rounded-3xl, .rounded-2xl { border-radius: var(--radius) !important; }
-    .shadow-sm { box-shadow: var(--shadow) !important; }
-    .shadow-md, .shadow-lg, .shadow-xl { box-shadow: var(--shadow-lg) !important; }
-    .bg-blue-600, .bg-indigo-600 { background-color: var(--accent) !important; }
-    .hover\:bg-blue-500:hover, .hover\:bg-indigo-500:hover { background-color: #10b981 !important; }
-    .hover\:bg-blue-700:hover, .hover\:bg-indigo-700:hover { background-color: var(--accent-dark) !important; }
-    .text-blue-700, .text-indigo-700, .hover\:text-blue-700:hover { color: var(--accent-dark) !important; }
-    .border-blue-200, .border-indigo-200 { border-color: #a7f3d0 !important; }
-    .bg-blue-50, .bg-indigo-50 { background-color: var(--accent-soft) !important; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-      outline: 3px solid rgba(16,185,129,.55); outline-offset: 2px;
-    }
-    #free-section .rounded-3xl, #courses-section article, #trust-section .rounded-3xl {
-      transition: transform .18s ease, box-shadow .18s ease;
-    }
-    @media (hover: hover) {
-      #free-section .rounded-3xl:hover, #courses-section article:hover {
-        transform: translateY(-3px); box-shadow: var(--shadow-lg) !important;
-      }
-    }
-    ::selection { background: #a7f3d0; color: var(--ink); }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .fade-in { animation: none; }
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
+    :root{--font-he:'Heebo',system-ui,-apple-system,sans-serif;--font-en:'Inter','Heebo',sans-serif;
+      --ink:#10231c;--muted:#4b6359;--line:#d7e8df;--deep:#065f46;--act:#059669;--act-h:#047857;
+      --soft:#ecfdf5;--radius:16px;--shadow:0 8px 28px rgba(6,95,70,.09);--shadow-lg:0 18px 44px rgba(6,95,70,.16)}
+    html{scroll-behavior:smooth;font-family:var(--font-he)}
+    body{font-family:var(--font-he);color:var(--ink);
+      background:linear-gradient(180deg,#e7f8ef 0%,#f4fbf7 340px,#fbfefc 760px,#f2faf5 100%)}
+    .font-num{font-family:var(--font-en)}
+    .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+    section{scroll-margin-top:96px}
+    button,a{-webkit-tap-highlight-color:transparent}
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(5,150,105,.5);outline-offset:2px}
+    ::selection{background:#a7f3d0}
+    .modal-backdrop{background:rgba(6,40,30,.62);backdrop-filter:blur(4px)}
+    .fade-in{animation:fadeIn .2s ease-out}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .player-sticky{position:sticky;top:56px;z-index:25}
+    @media(min-width:1024px){.player-sticky{position:static}}
+    #player-wrapper:fullscreen,#player-wrapper:-webkit-full-screen{width:100vw!important;height:100vh!important;border-radius:0!important;background:#000!important;display:flex;align-items:center;justify-content:center}
+    #player-wrapper:fullscreen .player-aspect,#player-wrapper:-webkit-full-screen .player-aspect,#player-wrapper.player-pseudo-fs .player-aspect{padding-top:0!important;width:100%!important;height:100%!important}
+    #player-wrapper.player-pseudo-fs{position:fixed!important;inset:0!important;z-index:70!important;width:100vw!important;height:100vh!important;border-radius:0!important;border:0!important;background:#000!important}
+    /* portal shares the same language */
+    #view-portal{background:linear-gradient(180deg,#e7f8ef,#f7fcf9 420px)!important}
+    #view-portal>header{background:var(--deep)!important;border-color:#054c39!important}
+    .rounded-3xl,.rounded-2xl{border-radius:var(--radius)!important}
+    .shadow-sm{box-shadow:var(--shadow)!important}
+    /* ===== home ===== */
+    .wrap{max-width:72rem;margin-inline:auto;padding-inline:1rem}
+    @media(min-width:640px){.wrap{padding-inline:1.5rem}}
+    .site-head{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .head-row{display:flex;align-items:center;gap:.75rem;min-height:68px;padding-block:.5rem}
+    .brand{display:flex;align-items:center;gap:.6rem;shrink:0}
+    .brand img{height:38px;width:auto;border-radius:10px}
+    .brand b{font-size:1.05rem;font-weight:900;color:var(--deep);line-height:1.15;display:block}
+    .brand span{font-size:.72rem;color:var(--muted);font-weight:600}
+    .head-nav{display:none;gap:1.4rem;margin-inline-start:1.2rem;font-size:.9rem;font-weight:700;color:var(--muted)}
+    .head-nav a:hover{color:var(--deep)}
+    @media(min-width:900px){.head-nav{display:flex}}
+    .head-end{margin-inline-start:auto;display:flex;align-items:center;gap:.6rem}
+    .student-note{display:none;font-size:.76rem;line-height:1.35;color:var(--muted);font-weight:600;max-width:190px}
+    @media(min-width:760px){.student-note{display:block}}
+    .btn{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;width:100%;
+      border-radius:12px;font-size:.95rem;font-weight:800;padding:.7rem 1rem;border:1.5px solid transparent;
+      transition:background .15s,border-color .15s,transform .15s;text-align:center;cursor:pointer}
+    .btn:active{transform:scale(.99)}
+    .btn-green{background:var(--act);color:#fff}.btn-green:hover{background:var(--act-h)}
+    .btn-deep{background:var(--deep);color:#fff}.btn-deep:hover{background:#054c39}
+    .btn-outline{background:#fff;color:var(--deep);border-color:#9fd8bf}.btn-outline:hover{background:var(--soft)}
+    .btn-student{width:auto;min-height:48px;padding-inline:1.15rem;font-size:.98rem;box-shadow:0 8px 20px rgba(6,95,70,.25);white-space:nowrap}
+    .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--deep)}
+    @media(min-width:900px){.menu-btn{display:none}}
+    .mobile-menu{border-top:1px solid var(--line);background:#fff;padding:.6rem 1rem 1rem}
+    .mobile-menu a{display:block;padding:.65rem 0;font-weight:700;color:var(--ink)}
+    .mobile-menu p{font-size:.8rem;color:var(--muted);padding-top:.4rem}
+    .resume{background:var(--deep);color:#fff}
+    .resume .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding-block:.6rem;font-size:.88rem}
+    .resume button{background:#fff;color:var(--deep);font-weight:800;border-radius:10px;min-height:40px;padding:.4rem .9rem}
+    .hero{padding:3.2rem 0 2.6rem}
+    @media(min-width:640px){.hero{padding:4.6rem 0 3.4rem}}
+    .hero h1{font-size:2.45rem;line-height:1.12;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+    @media(min-width:640px){.hero h1{font-size:3.9rem}}
+    .hero h1 .hl{color:var(--act)}
+    .hero p{margin-top:1rem;font-size:1.05rem;line-height:1.65;color:var(--muted);max-width:38rem;font-weight:500}
+    @media(min-width:640px){.hero p{font-size:1.2rem}}
+    .hero .btn{width:auto;display:inline-flex;margin-top:1.7rem;padding:.85rem 2.1rem;font-size:1.05rem;min-height:54px}
+    .deeplink.hidden,#bundle-price-badge.hidden{display:none!important}
+    .deeplink{margin-top:1.1rem;display:inline-flex;gap:.4rem;align-items:center;background:#fff;border:1px solid #9fd8bf;color:var(--deep);border-radius:12px;padding:.55rem .9rem;font-size:.88rem;font-weight:700}
+    .sec{padding:2.8rem 0}
+    @media(min-width:640px){.sec{padding:3.6rem 0}}
+    .sec h2{font-size:1.8rem;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+    @media(min-width:640px){.sec h2{font-size:2.15rem}}
+    .sec-sub{margin-top:.45rem;color:var(--muted);font-size:1rem;line-height:1.6}
+    .grid3{display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:stretch;margin-top:1.8rem}
+    @media(min-width:820px){.grid3{grid-template-columns:repeat(3,1fr)}}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+      height:100%;display:flex;flex-direction:column;padding:1.5rem;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;inset-inline:0;top:0;height:5px;background:var(--c,var(--act))}
+    .card.is-highlighted{outline:3px solid var(--act);outline-offset:2px}
+    @media(hover:hover){.card{transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}}
+    .course-python{--c:#2563eb}.course-qa{--c:#7c3aed}.course-cyber{--c:#ea580c}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.2rem}
+    .code-tag{font-family:var(--font-en);font-size:.78rem;font-weight:800;color:#fff;background:var(--c,var(--act));border-radius:999px;padding:.28rem .7rem}
+    .free-tag{font-size:.78rem;font-weight:800;color:var(--deep);background:var(--soft);border:1px solid #a7f3d0;border-radius:999px;padding:.28rem .7rem}
+    .card h3{font-size:1.45rem;font-weight:900;margin:.95rem 0 .4rem;line-height:1.25}
+    .card .desc{font-size:.94rem;color:var(--muted);line-height:1.6;min-height:3rem}
+    .actions{margin-top:auto;padding-top:1.3rem;display:flex;flex-direction:column;gap:.6rem}
+    .step-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--soft);color:var(--deep);font-size:.78rem;font-weight:900;flex-shrink:0}
+    .btn-green .step-num{background:rgba(255,255,255,.25);color:#fff}
+    .steps{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:1.8rem}
+    @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+    .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem}
+    .step .n{width:40px;height:40px;border-radius:12px;background:var(--act);color:#fff;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+    .step h3{font-size:1.12rem;font-weight:900;margin:.9rem 0 .35rem}
+    .step p{font-size:.93rem;color:var(--muted);line-height:1.65}
+    .price-row{display:flex;align-items:baseline;gap:.5rem;border-top:1px solid var(--line);padding-top:1rem}
+    .price{font-family:var(--font-en);font-size:1.9rem;font-weight:800;color:var(--ink)}
+    .price-note{font-size:.8rem;color:var(--muted);font-weight:700}
+    .included{font-size:.92rem;color:var(--muted);line-height:1.7}
+    .included b{color:var(--ink)}
+    .syllabus-link{align-self:center;font-size:.88rem;font-weight:800;color:var(--deep);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;background:none;border:0;cursor:pointer}
+    .progress-note{font-size:.8rem;font-weight:800;color:var(--deep)}
+    .bundle{margin-top:1.25rem}
+    .bundle h3{font-size:1.3rem;font-weight:900}
+    .bundle-opts{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:1.2rem}
+    @media(min-width:640px){.bundle-opts{grid-template-columns:repeat(3,1fr)}}
+    .bundle-opt{border:2px solid var(--line);border-radius:var(--radius);background:#fff;padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:.25rem;transition:border-color .15s}
+    .bundle-opt .code{font-family:var(--font-en);font-size:.78rem;font-weight:800;color:var(--c,var(--act))}
+    .bundle-opt b{font-size:1rem}
+    .bundle-opt span{font-size:.8rem;color:var(--muted)}
+    .bundle-opt input{width:20px;height:20px;accent-color:var(--act)}
+    .bundle-opt .row{display:flex;align-items:center;justify-content:space-between}
+    .timing{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;align-items:center}
+    .timing span{font-size:.88rem;font-weight:800;color:var(--ink)}
+    .timing-chip{min-height:44px;padding:.55rem 1rem;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:.88rem;font-weight:700;color:var(--muted);cursor:pointer}
+    .timing-chip.active{background:var(--deep);border-color:var(--deep);color:#fff}
+    .tutor-check{display:flex;align-items:center;gap:.55rem;margin-top:1rem;font-size:.92rem;font-weight:600;cursor:pointer}
+    .tutor-check input{width:20px;height:20px;accent-color:var(--act)}
+    .bundle-sum{margin-top:1.3rem;background:var(--soft);border:1px solid #a7f3d0;border-radius:var(--radius);padding:1.2rem;display:flex;flex-direction:column;gap:1rem}
+    @media(min-width:760px){.bundle-sum{flex-direction:row;align-items:center;justify-content:space-between}}
+    .bundle-sum .btn{width:auto;padding-inline:1.6rem;white-space:nowrap}
+    #bundle-summary-title{font-weight:900;font-size:1.02rem}
+    #bundle-summary-stats{font-size:.86rem;color:var(--muted);margin-top:.2rem}
+    #bundle-price-badge{display:inline-flex;gap:.45rem;align-items:center;background:#fff;border:1px solid #a7f3d0;color:var(--deep);font-weight:900;border-radius:10px;padding:.2rem .6rem;font-size:.88rem;margin-inline-start:.4rem}
+    .wa-preview{font-size:.8rem;color:var(--muted);margin-top:.7rem;line-height:1.6}
+    .private{display:flex;flex-direction:column;gap:1.1rem}
+    @media(min-width:760px){.private{flex-direction:row;align-items:center;justify-content:space-between}}
+    .private .btns{display:flex;flex-direction:column;gap:.6rem;min-width:250px}
+    .about{display:flex;gap:1.2rem;align-items:center;margin-bottom:1.6rem}
+    .about img{width:84px;height:84px;border-radius:999px;object-fit:cover;border:3px solid #a7f3d0;flex-shrink:0}
+    .about h3{font-size:1.3rem;font-weight:900}
+    .about p{color:var(--muted);line-height:1.6;margin-top:.25rem;font-size:.96rem}
+    .quote p{font-size:.98rem;line-height:1.75;color:var(--ink)}
+    .quote footer{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line);font-size:.83rem;font-weight:800;color:var(--muted);display:flex;justify-content:space-between;gap:.6rem}
+    .quote .qc{color:var(--c,var(--deep))}
+    @media(min-width:820px){#quotes-grid{grid-template-columns:repeat(2,1fr)!important}}
+    .faq{display:flex;flex-direction:column;gap:.8rem;margin-top:1.8rem;max-width:52rem}
+    .faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+    .faq-toggle{width:100%;min-height:56px;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:right;font-weight:800;font-size:.98rem;background:none;border:0;cursor:pointer;color:var(--ink)}
+    .faq-icon{color:var(--act);font-size:1.3rem;line-height:1}
+    .faq-body{padding:0 1.25rem 1.15rem;color:var(--muted);line-height:1.75;font-size:.94rem}
+    .site-foot{background:var(--deep);color:#c9ecdc;padding:2.4rem 0 2.8rem;margin-top:1rem}
+    .site-foot b{color:#fff;font-size:1.05rem}
+    .site-foot p{font-size:.83rem;line-height:1.7;margin-top:.35rem;max-width:34rem}
+    .foot-links{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin-top:1.3rem;font-size:.9rem;font-weight:700}
+    .foot-links a,.foot-links button{color:#fff;background:none;border:0;cursor:pointer;font:inherit;padding:0;min-height:44px;display:inline-flex;align-items:center}
+    .foot-links a:hover,.foot-links button:hover{text-decoration:underline}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade-in{animation:none}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
   <noscript><div style="padding:16px;font-family:sans-serif;line-height:1.7"><strong>בדרך ל-100 — קורסי הכנה לאוניברסיטה הפתוחה</strong><br>פייתון 20605/20606 · בדיקת תוכנה 20946 · אבטחת מידע 20940 · קורס מלא 349 ₪ חד־פעמי, גישה ללא הגבלת זמן.<br><a href="https://ishay-abakeev.github.io/python-20605-6/">תרגול פייתון בחינם</a> · <a href="https://ishay-abakeev.github.io/qa-20946/">תרגול בדיקת תוכנה בחינם</a> · <a href="https://ishay-abakeev.github.io/cyber-security20940/">תרגול אבטחת מידע בחינם</a> · <a href="https://wa.me/972533400746">פנייה בוואטסאפ</a></div></noscript>
 
+
   <!-- ==================== STOREFRONT VIEW (#home) ==================== -->
   <div id="view-home" class="flex-1 flex flex-col">
-    <!-- Top Navbar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <a href="#home" id="nav-brand-home" class="flex items-center gap-2.5 shrink-0">
-          <img src="data:image/png;base64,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" width="54" height="36" alt="בדרך ל-100" class="brand-logo h-9 w-auto rounded-lg object-contain" />
-          <div class="leading-tight">
-            <div class="font-extrabold text-slate-900 text-base tracking-tight">בדרך ל-100</div>
-            <div class="text-[11px] font-medium text-slate-500">האוניברסיטה הפתוחה</div>
-          </div>
+    <header class="site-head">
+      <div class="wrap head-row">
+        <a href="#home" id="nav-brand-home" class="brand">
+          <img src="data:image/png;base64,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" width="54" height="38" alt="בדרך ל-100" />
+          <span><b>בדרך ל-100</b><span>האוניברסיטה הפתוחה</span></span>
         </a>
-
-        <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600">
-          <a href="#free-section" class="hover:text-emerald-700 transition whitespace-nowrap">שיעורים בחינם</a>
-          <a href="#courses-section" class="hover:text-blue-700 transition whitespace-nowrap">הקורסים המלאים</a>
-          <a href="#trust-section" class="hover:text-blue-700 transition whitespace-nowrap">קצת עליי והמלצות</a>
-          <a href="#bundles-section" class="hover:text-blue-700 transition whitespace-nowrap">חבילות ושיעור פרטי</a>
-          <a href="#how-section" class="hover:text-blue-700 transition whitespace-nowrap">שאלות נפוצות</a>
+        <nav class="head-nav" aria-label="ניווט">
+          <a href="#free-section">בחירת קורס</a>
+          <a href="#how-section">איך זה עובד</a>
+          <a href="#courses-section">הקורס המלא</a>
+          <a href="#faq-section">שאלות</a>
         </nav>
-
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button type="button" id="btn-open-portal-picker" data-track="nav_portal_picker" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition whitespace-nowrap">
-            <span>▶</span>
-            <span class="hidden sm:inline">אני כבר תלמיד</span>
-            <span class="sm:hidden">אני תלמיד</span>
-          </button>
-          <a data-wa-base="היי ישי, אשמח לפרטים על קורסי האוניברסיטה הפתוחה" data-track="wa_nav" href="https://wa.me/972533400746" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition whitespace-nowrap">
-            <span>💬</span>
-            <span>וואטסאפ</span>
-          </a>
-          <button type="button" id="btn-mobile-menu" aria-label="תפריט" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <div class="head-end">
+          <p class="student-note">הקורסים המוקלטים בתשלום.<br>הכניסה לפי ה-Gmail שנרשמתם איתו.</p>
+          <button type="button" id="btn-open-portal-picker" data-track="nav_portal_picker" class="btn btn-deep btn-student">▶ אני כבר תלמיד</button>
+          <button type="button" id="btn-mobile-menu" aria-label="תפריט" aria-expanded="false" aria-controls="mobile-menu" class="menu-btn">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
       </div>
-
-      <!-- Mobile Menu Drawer -->
-      <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
-        <a href="#free-section" class="mobile-nav-link block py-2 text-sm font-bold text-emerald-700 hover:text-emerald-800">תרגול וסיכומים בחינם</a>
-        <a href="#courses-section" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 hover:text-blue-700">הקורסים המלאים</a>
-        <a href="#trust-section" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 hover:text-blue-700">קצת עליי והמלצות</a>
-        <a href="#bundles-section" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 hover:text-blue-700">חבילות ושיעור פרטי</a>
-        <a href="#how-section" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 hover:text-blue-700">איך מתחילים ושאלות נפוצות</a>
-        <a data-wa-base="היי ישי, אשמח לפרטים על קורסי האוניברסיטה הפתוחה" data-track="wa_mobile_nav" href="https://wa.me/972533400746" target="_blank" rel="noopener noreferrer" class="block py-2 text-sm font-bold text-emerald-700">פנייה מהירה בוואטסאפ ↗</a>
+      <div id="mobile-menu" class="hidden mobile-menu">
+        <a href="#free-section" class="mobile-nav-link">בחירת קורס</a>
+        <a href="#how-section" class="mobile-nav-link">איך זה עובד</a>
+        <a href="#courses-section" class="mobile-nav-link">הקורס המלא</a>
+        <a href="#faq-section" class="mobile-nav-link">שאלות</a>
+        <p>הקורסים המוקלטים בתשלום. הכניסה לפי ה-Gmail שנרשמתם איתו.</p>
       </div>
     </header>
 
-    <!-- Returning Student Resume Bar (Only shown if localStorage has progress) -->
-    <div id="resume-bar" class="hidden bg-blue-600 text-white border-b border-blue-500">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="shrink-0">⚡</span>
-          <span class="truncate"><strong>ממשיכים מאיפה שעצרתם:</strong> <span id="resume-bar-label"></span></span>
-        </div>
-        <button type="button" id="btn-resume-now" class="px-3.5 py-1 rounded-lg bg-white text-blue-700 hover:bg-blue-50 font-extrabold text-xs transition whitespace-nowrap shrink-0">
-          המשך לצפייה ←
-        </button>
+    <div id="resume-bar" class="hidden resume">
+      <div class="wrap">
+        <span>ממשיכים מאיפה שעצרתם: <strong id="resume-bar-label"></strong></span>
+        <button type="button" id="btn-resume-now">המשך לצפייה ←</button>
       </div>
     </div>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white">
-      <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 20% 20%, #3b82f6 0%, transparent 45%), radial-gradient(circle at 80% 30%, #10b981 0%, transparent 45%);"></div>
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-9 sm:py-12 lg:py-14">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200 mb-5">
-            <span>🎓</span>
-            <span>הכנה ממוקדת למבחנים באוניברסיטה הפתוחה</span>
-          </div>
-          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.15] mb-4">
-            שיעורים פתוחים בחינם — <span class="text-emerald-400">וכל מה שצריך למבחן</span>
-          </h1>
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-5 max-w-2xl">
-            מתחילים בחינם, בלי הרשמה: שיעורים ופתרונות מבחן פתוחים לצפייה חופשית לקורסים <span class="text-white font-bold">פייתון (20605 / 20606)</span>, <span class="text-white font-bold">בדיקת תוכנה (20946)</span> ו<span class="text-white font-bold">אבטחת המרחב המקוון (20940)</span> . קודם מתרשמים מההסבר, ורק אחר כך מחליטים אם להמשיך לקורס המלא.
-          </p>
-          <div class="flex flex-wrap items-center gap-2 mb-7" aria-label="מה פתוח בחינם">
-            <span class="hero-free-chip">🎁 שיעורים פתוחים בחינם</span>
-            <span class="hero-free-chip">📝 אתרי סיכום ותרגול</span>
-            <span class="hero-free-chip">✅ בלי הרשמה</span>
-            <span class="hero-free-chip">▶ מתחילים לצפות מיד</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <a id="hero-primary-cta" data-track="hero_primary_cta" href="#free-section" class="btn-primary inline-flex items-center justify-center gap-2 min-h-[54px] px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-emerald-950/40 transition">
-              <span id="hero-primary-cta-text">לשיעורים הפתוחים בחינם</span>
-              <span id="hero-primary-cta-arrow">↓</span>
-            </a>
-            <a href="#courses-section" data-track="hero_courses_cta" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base transition">
-              <span>לקורסים המוקלטים המלאים</span>
-            </a>
-          </div>
-          <div id="course-deeplink-banner" class="hidden mt-5 inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-500/20 border border-blue-400/40 text-blue-100 text-xs sm:text-sm font-semibold">
-            <span>🎯</span>
-            <span id="course-deeplink-text"></span>
-          </div>
-        </div>
-
-        <!-- Grounded Real KPI Strip -->
-        <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-7 pt-6 border-t border-white/10 max-w-3xl">
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4">
-            <div class="font-num text-2xl sm:text-3xl font-extrabold text-white text-right" dir="ltr">152</div>
-            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">שיעורי וידאו מוקלטים</div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4">
-            <div class="font-num text-2xl sm:text-3xl font-extrabold text-blue-300 text-right" dir="ltr">11</div>
-            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">מבחני אמת פתורים מלא</div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4">
-            <div class="font-num text-2xl sm:text-3xl font-extrabold text-emerald-300 text-right" dir="ltr">22.8</div>
-            <div class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">שעות וידאו + 17 סיכומי PDF</div>
-          </div>
-        </div>
+    <section class="hero">
+      <div class="wrap">
+        <h1>החינם עוזר באמת.<br><span class="hl">הקורס המלא חוסך זמן.</span></h1>
+        <p>סיכום ותרגול חינם, שיעורים פתוחים לצפייה — ואז, רק אם מתאים, הקורס המוקלט המלא.</p>
+        <a id="hero-primary-cta" data-track="hero_primary_cta" href="#free-section" class="btn btn-green">
+          <span id="hero-primary-cta-text">בחירת קורס והתחלה בחינם</span><span id="hero-primary-cta-arrow">↓</span>
+        </a>
+        <div><div id="course-deeplink-banner" class="hidden deeplink"><span id="course-deeplink-text"></span></div></div>
       </div>
     </section>
 
     <main class="flex-1">
-      <!-- FREE STUDY HUBS FIRST (Lead-Magnet Front & Center) -->
-      <section id="free-section" class="bg-emerald-50/60 border-b border-emerald-200/70 py-12 sm:py-14">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-            <div>
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-2.5">
-                <span>🎁</span>
-                <span>פתוח בחינם לכולם · ללא הרשמה</span>
+      <section id="free-section" class="sec" style="padding-top:1rem">
+        <div class="wrap">
+          <h2>בוחרים קורס</h2>
+          <p class="sec-sub">אותו מסע בכל קורס: קודם חינם, אחר כך מחליטים.</p>
+          <div class="grid3">
+            <article id="free-card-python" class="card course-python">
+              <div class="card-top"><span class="code-tag" dir="ltr">20605 / 20606</span><span class="free-tag">6 שיעורים בחינם</span></div>
+              <h3>פייתון</h3>
+              <p class="desc">מהיסודות ועד רקורסיה ומבחנים. בחינם: 2 שיעורי הקדמה ומבחן פתור.</p>
+              <div class="actions">
+                <a data-free-hub-link="python" data-track="free_hub_python" href="https://ishay-abakeev.github.io/python-20605-6/" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><span class="step-num">1</span> סיכום ותרגול חינם ↗</a>
+                <button type="button" data-open-free-player="python" data-track="free_sample_python" class="btn btn-green"><span class="step-num">2</span> צפייה בחינם ▶</button>
+                <button type="button" data-focus-course="python" data-track="free_focus_python" class="btn btn-outline"><span class="step-num">3</span> הקורס המלא ↓</button>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-black text-slate-900">שיעורי וידאו פתוחים ותרגול בחינם</h2>
-              <p class="text-slate-600 text-sm sm:text-base mt-1">שיעורים פתוחים בחינם בכל קורס, לצפייה ישירות בנגן הקורס, ולכל קורס גם אתר סיכומים ותרגול חינמי — ללא הרשמה.</p>
-            </div>
+            </article>
+            <article id="free-card-qa" class="card course-qa">
+              <div class="card-top"><span class="code-tag" dir="ltr">20946</span><span class="free-tag">5 שיעורים בחינם</span></div>
+              <h3>בדיקת תוכנה</h3>
+              <p class="desc">כיסויים, גרפים ומכונות מצבים. בחינם: כל פרק 1 פתוח לצפייה.</p>
+              <div class="actions">
+                <a data-free-hub-link="qa" data-track="free_hub_qa" href="https://ishay-abakeev.github.io/qa-20946/" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><span class="step-num">1</span> סיכום ותרגול חינם ↗</a>
+                <button type="button" data-open-free-player="qa" data-track="free_sample_qa" class="btn btn-green"><span class="step-num">2</span> צפייה בחינם ▶</button>
+                <button type="button" data-focus-course="qa" data-track="free_focus_qa" class="btn btn-outline"><span class="step-num">3</span> הקורס המלא ↓</button>
+              </div>
+            </article>
+            <article id="free-card-cyber" class="card course-cyber">
+              <div class="card-top"><span class="code-tag" dir="ltr">20940</span><span class="free-tag">2 שיעורים בחינם</span></div>
+              <h3>אבטחת מידע</h3>
+              <p class="desc">הצפנה, אימות ובקרת גישה. בחינם: פרק 1 ופתרון שאלת RSA.</p>
+              <div class="actions">
+                <a data-free-hub-link="cyber" data-track="free_hub_cyber" href="https://ishay-abakeev.github.io/cyber-security20940/" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><span class="step-num">1</span> סיכום ותרגול חינם ↗</a>
+                <button type="button" data-open-free-player="cyber" data-track="free_sample_cyber" class="btn btn-green"><span class="step-num">2</span> צפייה בחינם ▶</button>
+                <button type="button" data-focus-course="cyber" data-track="free_focus_cyber" class="btn btn-outline"><span class="step-num">3</span> הקורס המלא ↓</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-section" class="sec">
+        <div class="wrap">
+          <h2>איך זה עובד</h2>
+          <div class="steps">
+            <div class="step"><div class="n">1</div><h3>סיכום ותרגול חינם</h3><p>באתר של הקורס, בלי הרשמה ובלי תשלום.</p></div>
+            <div class="step"><div class="n">2</div><h3>צפייה בחינם</h3><p>שיעורים פתוחים בתוך הנגן, כדי לבדוק שההסבר מתאים לכם.</p></div>
+            <div class="step"><div class="n">3</div><h3>הקורס המוקלט המלא</h3><p>בתשלום חד־פעמי בוואטסאפ. הגישה נפתחת ל-Gmail שלכם, בלי הגבלת זמן.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="courses-section" class="sec">
+        <div class="wrap">
+          <h2>הקורסים המלאים והחבילות</h2>
+          <p class="sec-sub">כל השיעורים, פתרונות המבחנים והסיכומים. תשלום חד־פעמי, בלי מנוי.</p>
+          <div id="courses-grid" class="grid3">
+            <noscript><div class="card">כדי לצפות בקורסים יש להפעיל JavaScript. לפרטים: <a href="https://wa.me/972533400746">וואטסאפ ↗</a></div></noscript>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <!-- Free Python -->
-            <div id="free-card-python" class="bg-white rounded-3xl border border-emerald-200/80 shadow-sm hover:shadow-md transition p-5 sm:p-6 flex flex-col justify-between">
+          <div id="bundles-section" class="card bundle">
+            <h3>חבילות</h3>
+            <p class="sec-sub" style="margin-top:.3rem">מסמנים קורסים ורואים מחיר סופי מיד.</p>
+            <div class="bundle-opts" id="bundle-checkboxes">
+              <label class="bundle-opt course-python"><span class="row"><span class="code" dir="ltr">20605 / 20606</span><input type="checkbox" value="python" class="bundle-check" /></span><b>פייתון</b><span>54 שיעורים · 4 מבחנים</span></label>
+              <label class="bundle-opt course-qa"><span class="row"><span class="code" dir="ltr">20946</span><input type="checkbox" value="qa" class="bundle-check" /></span><b>בדיקת תוכנה</b><span>47 שיעורים · 4 מבחנים</span></label>
+              <label class="bundle-opt course-cyber"><span class="row"><span class="code" dir="ltr">20940</span><input type="checkbox" value="cyber" class="bundle-check" /></span><b>אבטחת מידע</b><span>51 שיעורים · 3 מבחנים</span></label>
+            </div>
+            <div class="timing" id="bundle-timing-chips">
+              <span>מתי המבחן? (לא חובה)</span>
+              <button type="button" aria-pressed="false" data-exam-timing="בעוד שבועיים" class="timing-chip">בעוד שבועיים</button>
+              <button type="button" aria-pressed="false" data-exam-timing="בעוד חודש ומעלה" class="timing-chip">בעוד חודש ומעלה</button>
+              <button type="button" aria-pressed="false" data-exam-timing="עוד לא יודע/ת" class="timing-chip">עוד לא יודע/ת</button>
+            </div>
+            <label class="tutor-check"><input type="checkbox" id="bundle-include-tutor" /> אשמח גם לשיעור פרטי לפני המבחן</label>
+            <div class="bundle-sum">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">6 שיעורים + אתר תרגול</span>
-                  <span class="font-num text-xs font-extrabold text-slate-500" dir="ltr">20605 / 20606</span>
-                </div>
-                <h3 class="text-lg font-black text-slate-900 mb-1.5">פייתון — 2 שיעורי הקדמה + מבחן 25ב1 פתור בחינם</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">מתחילים מההתחלה: סוגי משתנים, הזחה ותנאים, ואז פתרון מלא צעד־אחר־צעד של מבחן 25ב1. 6 שיעורים פתוחים בנגן, בלי הרשמה.</p>
+                <span id="bundle-summary-title">סמנו את הקורסים שמעניינים אתכם</span><span id="bundle-price-badge" class="hidden"></span>
+                <div id="bundle-summary-stats">קורס אחד 349 ₪ · 2 קורסים 650 ₪ · 3 קורסים 800 ₪</div>
+                <div class="wa-preview">ההודעה שתישלח: <span id="bundle-wa-preview"></span></div>
               </div>
-              <div class="space-y-2">
-                <button type="button" data-open-free-player="python" data-track="free_sample_python" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
-                  <span>▶ לצפייה בחינם (6 שיעורים)</span>
-                </button>
-                <a data-free-hub-link="python" data-track="free_hub_python" href="https://ishay-abakeev.github.io/python-20605-6/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 text-xs font-extrabold transition">אתר הסיכומים והתרגול החינמי ↗</a>
-                <button type="button" data-focus-course="python" data-track="free_focus_python" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-blue-800 text-xs font-extrabold transition">רוצים גם את כל 54 השיעורים ופתרון 4 מבחנים? ↓</button>
-              </div>
-            </div>
-
-            <!-- Free QA -->
-            <div id="free-card-qa" class="bg-white rounded-3xl border border-emerald-200/80 shadow-sm hover:shadow-md transition p-5 sm:p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">5 שיעורים + אתר תרגול</span>
-                  <span class="font-num text-xs font-extrabold text-slate-500" dir="ltr">20946</span>
-                </div>
-                <h3 class="text-lg font-black text-slate-900 mb-1.5">בדיקת תוכנה — פרק 1 ואתר תרגול</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">כל 5 שיעורי פרק 1 (כיסויים, MC/DC ומוטציות) פתוחים לצפייה בנגן, לצד אתר סיכומים ותרגול חופשי.</p>
-              </div>
-              <div class="space-y-2">
-                <button type="button" data-open-free-player="qa" data-track="free_sample_qa" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
-                  <span>▶ לצפייה בפרק 1 המלא בחינם (5 שיעורים)</span>
-                </button>
-                <a id="free-card-qa-hub-link" data-free-hub-link="qa" data-track="free_hub_qa" href="https://ishay-abakeev.github.io/qa-20946/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 text-xs font-extrabold transition">
-                  <span>אתר הסיכומים והתרגול החינמי ↗</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Free Cyber -->
-            <div id="free-card-cyber" class="bg-white rounded-3xl border border-emerald-200/80 shadow-sm hover:shadow-md transition p-5 sm:p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">2 שיעורים + אתר תרגול</span>
-                  <span class="font-num text-xs font-extrabold text-slate-500" dir="ltr">20940</span>
-                </div>
-                <h3 class="text-lg font-black text-slate-900 mb-1.5">אבטחת מידע — פרק 1 ופתרון RSA</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">שיעור פתיחה מפרק 1 + פתרון מלא של שאלת RSA ממבחן 2026א — פתוחים לצפייה ישירות בנגן הקורס.</p>
-              </div>
-              <div class="space-y-2">
-                <button type="button" data-open-free-player="cyber" data-track="free_sample_cyber" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
-                  <span>▶ לצפייה בשיעורים פתוחים בחינם (פרק 1 + RSA)</span>
-                </button>
-                <a data-free-hub-link="cyber" data-track="free_hub_cyber" href="https://ishay-abakeev.github.io/cyber-security20940/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 text-xs font-extrabold transition">אתר הסיכומים והתרגול החינמי ↗</a>
-                <button type="button" data-focus-course="cyber" data-track="free_focus_cyber" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 text-xs font-extrabold transition">רוצים גם את כל 51 השיעורים ופתרון 3 מבחנים? ↓</button>
-              </div>
+              <a id="bundle-wa-btn" data-track="wa_bundle_builder" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green">שליחה בוואטסאפ ↗</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Full Recorded Courses Section -->
-      <section id="courses-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold mb-2">
-              <span>🎥</span>
-              <span>הכנה מלאה למבחן</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">הקורסים המוקלטים המלאים</h2>
-            <p class="text-slate-600 text-sm sm:text-base mt-1">אהבתם את התרגול החינמי? כאן עוברים על כל החומר בווידאו, פותרים מבחני אמת מהתחלה ועד הסוף ומקבלים את כל סיכומי ה-PDF.</p>
-          </div>
-        </div>
-
-        <!-- Honest Free vs. Full Comparison -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-4 sm:p-5">
-            <div class="text-xs font-extrabold text-emerald-800 mb-1">🎁 מה מקבלים בחינם?</div>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">שיעורים פתוחים בחינם בכל קורס, לצפייה ישירות בנגן, ולכל קורס גם אתר תרגול וסיכומים — כדי שתראו את סגנון ההסבר לפני שמחליטים.</p>
-          </div>
-          <div class="rounded-2xl bg-blue-50/70 border border-blue-200/80 p-4 sm:p-5">
-            <div class="text-xs font-extrabold text-blue-800 mb-1">🎥 למי מתאים הקורס המוקלט המלא?</div>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">למי שרוצה לעבור מסודר על כל החומר בווידאו, להבין את דרך החשיבה ולפתור מבחני אמת צעד־אחר־צעד — <strong>349 ₪ חד־פעמי וגישה ללא הגבלת זמן</strong>.</p>
-          </div>
-        </div>
-
-        <div id="courses-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <noscript>
-            <div class="lg:col-span-3 rounded-2xl bg-amber-50 border border-amber-200 p-5 text-sm text-amber-950">
-              כדי להציג את כרטיסי הקורסים והנגן יש להפעיל JavaScript בדפדפן. לפרטים והצטרפות (349 ₪ לקורס · 650 ₪ ל-2 · 800 ₪ ל-3): <a href="https://wa.me/972533400746" class="underline font-bold">פנו אליי בוואטסאפ ↗</a>.
-            </div>
-          </noscript>
-        </div>
-
-        <!-- Real Open Sample Lessons Callout (Direct into Built-in Player) -->
-        <div class="mt-10 rounded-3xl bg-gradient-to-l from-slate-900 to-slate-800 text-white p-6 sm:p-8 flex flex-col gap-5 shadow-lg">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div class="max-w-2xl">
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 mb-2">
-                <span>▶</span>
-                <span>שיעורים פתוחים בחינם בכל קורס, ישירות בנגן</span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold mb-2">צפו בשיעורים לדוגמה — ממש מתוך נגן הקורס</h3>
-              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                פתחנו לצפייה חופשית (ללא הרשמה) בפייתון את 2 שיעורי ההקדמה ואת כל מבחן 25ב1, פרק 1 המלא בבדיקת תוכנה, ופרק 1 + פתרון RSA באבטחת מידע. וברגע שמצטרפים לקורס — כל שאר השיעורים באותו הנגן נפתחים לצפייה מיד.
-              </p>
-            </div>
-            <button type="button" id="btn-callout-portal" class="shrink-0 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-bold transition self-start lg:self-center">כבר רשומים? כניסה לכל הקורסים</button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <button type="button" data-open-free-player="python" data-track="sample_callout_python" class="min-h-[48px] px-4 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold text-right flex items-center justify-between gap-2 transition shadow-sm">
-              <span>▶ פייתון: הקדמה + מבחן 25ב1 (6 שיעורים)</span>
-              <span class="shrink-0">←</span>
-            </button>
-            <button type="button" data-open-free-player="qa" data-track="sample_callout_qa" class="min-h-[48px] px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold text-right flex items-center justify-between gap-2 transition shadow-sm">
-              <span>▶ בדיקת תוכנה: פרק 1 מלא (5 שיעורים)</span>
-              <span class="shrink-0">←</span>
-            </button>
-            <button type="button" data-open-free-player="cyber" data-track="sample_callout_cyber" class="min-h-[48px] px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold text-right flex items-center justify-between gap-2 transition shadow-sm">
-              <span>▶ אבטחת מידע: פרק 1 + RSA (2 שיעורים)</span>
-              <span class="shrink-0">←</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Personal Trust Block ("מי אני") & Real Student Testimonials -->
-      <section id="trust-section" class="bg-slate-50 border-t border-slate-200/80 py-12 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-          <!-- About Yishai -->
-          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center gap-6">
-            <img src="data:image/jpeg;base64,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" alt="ישי אבקייב" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-blue-50 shadow-md shrink-0" />
-            <div class="flex-1 min-w-0">
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold mb-2">
-                <span>👋</span>
-                <span>מי מאחורי הקורסים?</span>
-              </div>
-              <h2 class="text-2xl font-black text-slate-900 mb-2">היי, אני ישי אבקייב</h2>
-              <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-                בוגר תואר ראשון במדעי המחשב מהאוניברסיטה הפתוחה (2026), מורה פרטי ויוצר קורסי הכנה למבחנים מאז 2023. עברתי את הקורסים האלה בעצמי ומכיר בדיוק איפה סטודנטים נתקעים לפני הבחינה — לכן כל שיעור בנוי ישירות סביב פתרון שאלות מבחן ושיטות עבודה ברורות.
-              </p>
-              <div class="flex flex-wrap gap-2 text-xs font-bold">
-                <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">∞ גישה ללא הגבלת זמן · תשלום חד־פעמי</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Real Student Testimonials -->
-          <div>
-            <div class="mb-5">
-              <h3 class="text-xl sm:text-2xl font-black text-slate-900">מה מספרים סטודנטים אחרי המבחן</h3>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">הודעות מתלמידים שלמדו עם הקורסים.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <blockquote class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between">
-                <p class="text-sm text-slate-700 leading-relaxed mb-4">״תודה רבה לך על הסרטונים שלך, עברתי בגדול בפייתון ותתפלא אפילו לשיעור אחד לא נכנסתי במשך הסמסטר, אין עליך״</p>
-                <footer class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span class="font-extrabold text-slate-900">סטודנט · פייתון (מרץ 2026)</span>
-                  <span class="font-num font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md" dir="ltr">20605 / 20606</span>
-                </footer>
-              </blockquote>
-              <blockquote class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between">
-                <p class="text-sm text-slate-700 leading-relaxed mb-4">״השיעור ממש עזר לי! עברתי על הקשקש אבל לוקחת את זה כהצלחה כי למדתי בערך שלושה ימים. הייתה שאלה רקורסיבית ממש דומה בעיקרון למה שפתרנו, אז תודה!״</p>
-                <footer class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span class="font-extrabold text-slate-900">סטודנטית · הכנה למבחן (אוגוסט 2026)</span>
-                  <span class="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">פייתון ורקורסיה</span>
-                </footer>
-              </blockquote>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Interactive Bundle Builder & 1-on-1 Private Tutoring -->
-      <section id="bundles-section" class="bg-white border-y border-slate-200/80 py-12 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Interactive Bundle Builder (7 cols) -->
-          <div class="lg:col-span-7 rounded-3xl border border-blue-200 bg-blue-50/40 p-6 sm:p-7 flex flex-col justify-between">
+      <section id="private-section" class="sec" style="padding-top:0">
+        <div class="wrap">
+          <div class="card private">
             <div>
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold mb-3">
-                <span>🎯</span>
-                <span>קורס בודד 349 ₪ · 2 קורסים 650 ₪ · 3 קורסים 800 ₪</span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1.5">לומדים יותר מקורס אחד הסמסטר?</h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
-                סמנו כאן את הקורסים שלכם לקבלת המחיר הסופי מיד (כולל חיסכון של עד 247 ₪ בחבילה) ושליחה מהירה בוואטסאפ.
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4" id="bundle-checkboxes">
-                <label class="bundle-opt cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 flex flex-col gap-1 transition">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-num text-xs font-extrabold text-blue-700" dir="ltr">20605 / 20606</span>
-                    <input type="checkbox" value="python" class="bundle-check w-4 h-4 accent-blue-600 rounded" />
-                  </div>
-                  <div class="font-extrabold text-slate-900 text-sm">פייתון</div>
-                  <div class="text-[11px] text-slate-500">54 שיעורים · 4 מבחנים</div>
-                </label>
-
-                <label class="bundle-opt cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 flex flex-col gap-1 transition">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-num text-xs font-extrabold text-indigo-700" dir="ltr">20946</span>
-                    <input type="checkbox" value="qa" class="bundle-check w-4 h-4 accent-indigo-600 rounded" />
-                  </div>
-                  <div class="font-extrabold text-slate-900 text-sm">בדיקת תוכנה</div>
-                  <div class="text-[11px] text-slate-500">47 שיעורים · 4 מבחנים</div>
-                </label>
-
-                <label class="bundle-opt cursor-pointer rounded-2xl border-2 border-slate-200 bg-white p-3.5 flex flex-col gap-1 transition">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-num text-xs font-extrabold text-emerald-700" dir="ltr">20940</span>
-                    <input type="checkbox" value="cyber" class="bundle-check w-4 h-4 accent-emerald-600 rounded" />
-                  </div>
-                  <div class="font-extrabold text-slate-900 text-sm">אבטחת מידע</div>
-                  <div class="text-[11px] text-slate-500">51 שיעורים · 3 מבחנים</div>
-                </label>
-              </div>
-
-              <!-- Exam Timing Chips -->
-              <div class="mb-4">
-                <div class="text-xs font-bold text-slate-700 mb-2">מתי המבחן שלכם? (אופציונלי — עוזר לי להמליץ על קצב למידה)</div>
-                <div class="flex flex-wrap gap-2" id="bundle-timing-chips">
-                  <button type="button" aria-pressed="false" data-exam-timing="בעוד שבועיים" class="timing-chip min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-blue-400 text-xs font-bold text-slate-700 transition">בעוד שבועיים</button>
-                  <button type="button" aria-pressed="false" data-exam-timing="בעוד חודש ומעלה" class="timing-chip min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-blue-400 text-xs font-bold text-slate-700 transition">בעוד חודש ומעלה</button>
-                  <button type="button" aria-pressed="false" data-exam-timing="עוד לא יודע/ת" class="timing-chip min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-blue-400 text-xs font-bold text-slate-700 transition">עוד לא יודע/ת</button>
-                </div>
-              </div>
-
-              <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer mb-4">
-                <input type="checkbox" id="bundle-include-tutor" class="w-4 h-4 accent-blue-600 rounded" />
-                <span>אשמח גם לתאם שיעור פרטי 1-על-1 לחיזוק לפני המבחן</span>
-              </label>
+              <h2 style="font-size:1.55rem">שיעור פרטי</h2>
+              <p class="sec-sub">שעה אישית בזום על הנושא שנתקעתם בו. המחיר בוואטסאפ.</p>
             </div>
-
-            <div class="bg-white rounded-2xl border border-blue-200/80 p-4 space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <div id="bundle-summary-title" class="font-extrabold text-slate-900 text-sm">סמנו את הקורסים שמעניינים אתכם</div>
-                    <span id="bundle-price-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 font-num text-xs font-black"></span>
-                  </div>
-                  <div id="bundle-summary-stats" class="text-xs text-slate-600 mt-0.5">קורס בודד 349 ₪ · 2 קורסים 650 ₪ · 3 קורסים 800 ₪ · גישה ללא הגבלת זמן</div>
-                </div>
-                <a id="bundle-wa-btn" data-track="wa_bundle_builder" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition whitespace-nowrap shrink-0">
-                  <span>שליחת ההודעה בוואטסאפ ↗</span>
-                </a>
-              </div>
-              <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-[11px] text-slate-600 leading-relaxed">
-                <span class="font-bold text-slate-500">תצוגה מקדימה של ההודעה: </span>
-                <span id="bundle-wa-preview"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Private Tutoring Card (5 cols) -->
-          <div class="lg:col-span-5 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200/80 text-slate-800 text-xs font-bold mb-3">
-                <span>👨‍🏫</span>
-                <span>ליווי אישי 1-על-1 בזום</span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">שיעור פרטי ממוקד לפני מבחן או ממ״ן</h3>
-              <p class="text-slate-600 text-sm leading-relaxed mb-5">
-                תקועים על נושא מסוים (רקורסיה, MC/DC, Kerberos או שאלת מבחן)? אפשר לשריין שעה פנויה ישירות ביומן — בלי תיאומים מיותרים.
-              </p>
-              <ul class="space-y-2 text-xs text-slate-600 mb-5">
-                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span><span><strong>משך השיעור:</strong> שעה מלאה (60 דקות) בזום, 1-על-1</span></li>
-                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span><span>מעבר ממוקד על שאלות מבחן, ממ״נים ובניית אסטרטגיית פתרון</span></li>
-                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span><span><strong>שינוי או ביטול:</strong> בחופשיות עד 24 שעות לפני המועד</span></li>
-                <li class="flex items-center gap-2"><span class="text-blue-600 font-bold">✓</span><span>שריון שעה פנויה ישירות ביומן · <strong>מחיר בוואטסאפ</strong></span></li>
-              </ul>
-            </div>
-            <div>
-              <a data-track="calendar_tutoring" href="https://calendar.app.google/VSazK9vu6TyBUxKq8" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
-                <span>קביעת שיעור פרטי ביומן · מחיר בוואטסאפ ↗</span>
-              </a>
+            <div class="btns">
+              <a data-track="calendar_tutoring" href="https://calendar.app.google/VSazK9vu6TyBUxKq8" target="_blank" rel="noopener noreferrer" class="btn btn-deep">קביעת שיעור ביומן ↗</a>
+              <a data-wa-base="היי ישי, אשמח לפרטים ומחיר על שיעור פרטי" data-track="wa_private" href="https://wa.me/972533400746" target="_blank" rel="noopener noreferrer" class="btn btn-outline">מחיר בוואטסאפ ↗</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- How It Works + FAQ -->
-      <section id="how-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <!-- 3 Steps -->
-          <div class="lg:col-span-5">
-            <h2 class="text-2xl font-black text-slate-900 mb-2">איך מתחילים?</h2>
-            <p class="text-slate-600 text-sm mb-6">פשוט, מהיר ובלי סיסמאות לשכוח.</p>
-            <div class="space-y-4">
-              <div class="flex gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/80">
-                <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-num font-bold text-sm flex items-center justify-center shrink-0">1</div>
-                <div>
-                  <div class="font-bold text-slate-900 text-sm">מתרשמים בחינם</div>
-                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">נכנסים לסיכומים ולתרגול החינמי של הקורס ורואים שהסגנון מתאים לכם.</p>
-                </div>
-              </div>
-              <div class="flex gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/80">
-                <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-num font-bold text-sm flex items-center justify-center shrink-0">2</div>
-                <div>
-                  <div class="font-bold text-slate-900 text-sm">מצטרפים בקלות בוואטסאפ</div>
-                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">בוחרים קורס (349 ₪) או חבילה (650 ₪ ל-2 קורסים / 800 ₪ ל-3), משלמים בנוחות ב-PayBox, Bit או העברה בנקאית ושולחים כתובת Gmail.</p>
-                </div>
-              </div>
-              <div class="flex gap-3.5 bg-white p-4 rounded-2xl border border-slate-200/80">
-                <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-num font-bold text-sm flex items-center justify-center shrink-0">3</div>
-                <div>
-                  <div class="font-bold text-slate-900 text-sm">מתחילים ללמוד מיד</div>
-                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">אני פותח לכם גישה ישירה לחשבון ה-Gmail, ומאותו רגע כל השיעורים וה-PDF זמינים לצפייה מכל מכשיר.</p>
-                </div>
-              </div>
+      <section id="trust-section" class="sec" style="padding-top:0">
+        <div class="wrap">
+          <div class="about">
+            <img src="data:image/jpeg;base64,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" alt="ישי אבקייב" />
+            <div>
+              <h3>היי, אני ישי אבקייב</h3>
+              <p>בוגר מדעי המחשב מהאוניברסיטה הפתוחה. מלמד את הקורסים האלה מאז 2023, עם דגש על פתרון מבחנים.</p>
             </div>
           </div>
+          <div class="grid3" style="grid-template-columns:1fr;margin-top:0" id="quotes-grid">
+            <blockquote class="card quote course-python"><p>״תודה רבה לך על הסרטונים שלך, עברתי בגדול בפייתון ותתפלא אפילו לשיעור אחד לא נכנסתי במשך הסמסטר, אין עליך״</p><footer><span>סטודנט · פייתון (מרץ 2026)</span><span class="qc" dir="ltr">20605 / 20606</span></footer></blockquote>
+            <blockquote class="card quote course-python"><p>״השיעור ממש עזר לי! עברתי על הקשקש אבל לוקחת את זה כהצלחה כי למדתי בערך שלושה ימים. הייתה שאלה רקורסיבית ממש דומה בעיקרון למה שפתרנו, אז תודה!״</p><footer><span>סטודנטית · הכנה למבחן (אוגוסט 2026)</span><span class="qc">פייתון ורקורסיה</span></footer></blockquote>
+          </div>
+        </div>
+      </section>
 
-          <!-- FAQ Accordion -->
-          <div class="lg:col-span-7">
-            <h2 class="text-2xl font-black text-slate-900 mb-2">שאלות נפוצות</h2>
-            <p class="text-slate-600 text-sm mb-6">כל הפרטים החשובים לפני שמתחילים.</p>
-            <div class="space-y-3" id="faq-list">
-              <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <button type="button" aria-expanded="false" class="faq-toggle w-full px-5 py-4 text-right flex items-center justify-between gap-3 font-bold text-slate-900 text-sm hover:bg-slate-50 transition">
-                  <span>אפשר ללמוד בנוחות גם מהטלפון ובמהירות 2x?</span>
-                  <span class="faq-icon text-slate-400 text-lg leading-none transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-                  לגמרי. אזור הלמידה מותאם לנייד (אייפון ואנדרואיד) עם מסך מלא ושינוי מהירות עד 2x (דרך ⚙️ בנגן), ותמיד יש גם כפתור לפתיחה ישירה באפליקציית Google Drive אם נוח לכם יותר.
-                </div>
-              </div>
-
-              <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <button type="button" aria-expanded="false" class="faq-toggle w-full px-5 py-4 text-right flex items-center justify-between gap-3 font-bold text-slate-900 text-sm hover:bg-slate-50 transition">
-                  <span>למה צריך כתובת Gmail כדי לצפות בקורס?</span>
-                  <span class="faq-icon text-slate-400 text-lg leading-none transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-                  כל השיעורים והסיכומים משותפים אליכם בצורה אישית דרך Google Drive. ברגע שאתם מחוברים בדפדפן עם אותו חשבון Gmail שנרשמתם איתו, הכל נפתח כאן בצורה חלקה בלי צורך בסיסמה נוספת.
-                </div>
-              </div>
-
-              <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <button type="button" aria-expanded="false" class="faq-toggle w-full px-5 py-4 text-right flex items-center justify-between gap-3 font-bold text-slate-900 text-sm hover:bg-slate-50 transition">
-                  <span>האם קורס הפייתון מתאים גם ל-20605 וגם ל-20606?</span>
-                  <span class="faq-icon text-slate-400 text-lg leading-none transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-                  כן! הקורס מכסה את כל נושאי הליבה המשותפים ל-20605 ו-20606: יסודות, יעילות וסיבוכיות, רקורסיה ושיטת החיתוך, OOP, ממ״ן 15 ופתרון מלא של מבחני 2025.
-                </div>
-              </div>
-
-              <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <button type="button" aria-expanded="false" class="faq-toggle w-full px-5 py-4 text-right flex items-center justify-between gap-3 font-bold text-slate-900 text-sm hover:bg-slate-50 transition">
-                  <span>איך מתבצע התשלום והאם יש הנחה למספר קורסים?</span>
-                  <span class="faq-icon text-slate-400 text-lg leading-none transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-                  קורס בודד עולה 349 ₪, חבילת 2 קורסים 650 ₪ (חיסכון של 48 ₪), וחבילת כל 3 הקורסים 800 ₪ (חיסכון של 247 ₪). התשלום הוא חד־פעמי דרך PayBox (המועדף), Bit או העברה בנקאית בתיאום קצר בוואטסאפ.
-                </div>
-              </div>
-
-              <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <button type="button" aria-expanded="false" class="faq-toggle w-full px-5 py-4 text-right flex items-center justify-between gap-3 font-bold text-slate-900 text-sm hover:bg-slate-50 transition">
-                  <span>לכמה זמן הגישה לקורס תקפה?</span>
-                  <span class="faq-icon text-slate-400 text-lg leading-none transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-                  ללא הגבלת זמן! התשלום הוא חד־פעמי ללא מנוי מתחדש, והגישה לכל השיעורים והסיכומים נשארת פתוחה עבורכם גם למועדי ב׳ או חזרות בהמשך התואר.
-                </div>
-              </div>
-
-              <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <button type="button" aria-expanded="false" class="faq-toggle w-full px-5 py-4 text-right flex items-center justify-between gap-3 font-bold text-slate-900 text-sm hover:bg-slate-50 transition">
-                  <span>האם הגישה כוללת גם עדכונים ופתרונות חדשים בהמשך?</span>
-                  <span class="faq-icon text-slate-400 text-lg leading-none transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-                  כן. כל עדכון, סיכום או פתרון מבחן חדש מתווסף ישירות לתיקיית הקורס ב-Google Drive, ומתווסף גם לנגן בעדכוני האתר — ללא עלות נוספת.
-                </div>
-              </div>
-
-              <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <button type="button" aria-expanded="false" class="faq-toggle w-full px-5 py-4 text-right flex items-center justify-between gap-3 font-bold text-slate-900 text-sm hover:bg-slate-50 transition">
-                  <span>תוך כמה זמן נפתחת הגישה, מה מדיניות הביטול והאם מקבלים קבלה?</span>
-                  <span class="faq-icon text-slate-400 text-lg leading-none transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-                  הגישה נפתחת אישית לחשבון ה-Gmail שלכם תוך דקות עד כמה שעות מרגע האישור, ותקבלו קבלה מסודרת על התשלום. לפני פתיחת הגישה ב-Drive ניתן לקבל החזר מלא בלי שאלות; לאחר פתיחת הגישה לתוכן הדיגיטלי לא ניתן לבטל — לכן פתחנו מראש שיעורים בחינם בכל קורס כדי שתתרשמו לפני הרכישה.
-                </div>
-              </div>
-
-              <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <button type="button" aria-expanded="false" class="faq-toggle w-full px-5 py-4 text-right flex items-center justify-between gap-3 font-bold text-slate-900 text-sm hover:bg-slate-50 transition">
-                  <span>מה קורה אם בעתיד אחליף כתובת Gmail?</span>
-                  <span class="faq-icon text-slate-400 text-lg leading-none transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-                  אין שום בעיה — שלחו לי הודעה קצרה בוואטסאפ עם הכתובת הישנה והחדשה ואעביר לכם את הגישה ב-Google Drive לחשבון החדש ללא עלות.
-                </div>
-              </div>
-
-              <div class="faq-item bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-                <button type="button" aria-expanded="false" class="faq-toggle w-full px-5 py-4 text-right flex items-center justify-between gap-3 font-bold text-slate-900 text-sm hover:bg-slate-50 transition">
-                  <span>המבחן שלי בעוד שבועיים — הקורס עדיין מתאים?</span>
-                  <span class="faq-icon text-slate-400 text-lg leading-none transition-transform">+</span>
-                </button>
-                <div class="faq-body hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
-                  לגמרי. סמנו בבונה החבילות ״בעוד שבועיים״ (או כתבו לי בוואטסאפ), ואכוון אתכם בדיוק באילו פרקים ופתרונות מבחנים להתמקד כדי להספיק כמה שיותר בזמן הקצר.
-                </div>
-              </div>
-            </div>
+      <section id="faq-section" class="sec" style="padding-top:0">
+        <div class="wrap">
+          <h2>שאלות נפוצות</h2>
+          <div class="faq" id="faq-list">
+            <div class="faq-item"><button type="button" aria-expanded="false" class="faq-toggle"><span>למה צריך Gmail?</span><span class="faq-icon">+</span></button><div class="faq-body hidden">השיעורים משותפים אליכם אישית ב-Google Drive. כשמחוברים בדפדפן עם אותו Gmail, הכל נפתח כאן בלי סיסמה נוספת. החלפתם Gmail? שלחו הודעה בוואטסאפ ואעביר את הגישה בלי עלות.</div></div>
+            <div class="faq-item"><button type="button" aria-expanded="false" class="faq-toggle"><span>איך משלמים ומתי נפתחת הגישה?</span><span class="faq-icon">+</span></button><div class="faq-body hidden">בתיאום קצר בוואטסאפ: PayBox, Bit או העברה בנקאית. הגישה נפתחת ל-Gmail שלכם תוך דקות עד כמה שעות, ותקבלו קבלה.</div></div>
+            <div class="faq-item"><button type="button" aria-expanded="false" class="faq-toggle"><span>לכמה זמן הגישה תקפה?</span><span class="faq-icon">+</span></button><div class="faq-body hidden">בלי הגבלת זמן ובלי מנוי מתחדש — גם למועד ב׳ ולחזרות בהמשך. עדכונים ופתרונות חדשים מתווספים בלי עלות נוספת.</div></div>
+            <div class="faq-item"><button type="button" aria-expanded="false" class="faq-toggle"><span>אפשר ללמוד מהטלפון ובמהירות 2x?</span><span class="faq-icon">+</span></button><div class="faq-body hidden">כן. הנגן מותאם לנייד, עם מסך מלא ושינוי מהירות עד 2x דרך ⚙️ בנגן, ואפשר גם לפתוח ישירות באפליקציית Google Drive.</div></div>
+            <div class="faq-item"><button type="button" aria-expanded="false" class="faq-toggle"><span>מה מדיניות הביטול?</span><span class="faq-icon">+</span></button><div class="faq-body hidden">לפני פתיחת הגישה ב-Drive — החזר מלא בלי שאלות. אחרי פתיחת הגישה לתוכן הדיגיטלי לא ניתן לבטל, ולכן יש שיעורים חינם בכל קורס לפני שמחליטים.</div></div>
+            <div class="faq-item"><button type="button" aria-expanded="false" class="faq-toggle"><span>המבחן בעוד שבועיים — עדיין מתאים?</span><span class="faq-icon">+</span></button><div class="faq-body hidden">כן. סמנו ״בעוד שבועיים״ בחבילות או כתבו בוואטסאפ, ואכוון אתכם לפרקים ולפתרונות שהכי חשוב להספיק.</div></div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 pt-8 pb-24 md:pb-8 border-t border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs leading-relaxed">
-        <div>
-          <div class="text-white font-bold text-sm mb-1">בדרך ל-100 · ישי אבקייב</div>
-          <p class="max-w-2xl">אתר זה הוא מיזם עזר עצמאי לסטודנטים ואינו קשור רשמית לאוניברסיטה הפתוחה. כל הזכויות על סילבוסי הקורסים ובחינות העבר שמורות לאוניברסיטה הפתוחה. <span class="text-slate-500">פרטיות ונגישות: התקדמות והערות נשמרות מקומית בדפדפן שלכם בלבד. נתקלתם בקושי נגישות? כתבו לי בוואטסאפ ואטפל מיד.</span></p>
-        </div>
-        <div class="flex flex-wrap items-center gap-4 shrink-0">
-          <button type="button" id="btn-footer-portal" class="text-slate-200 hover:text-white font-semibold">אזור התלמידים</button>
-          <a data-free-hub-link="python" data-track="free_hub_footer_python" href="https://ishay-abakeev.github.io/python-20605-6/" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-white font-semibold">תרגול פייתון בחינם</a>
-          <a data-free-hub-link="qa" data-track="free_hub_footer_qa" href="https://ishay-abakeev.github.io/qa-20946/" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-white font-semibold">תרגול בדיקת תוכנה בחינם</a>
-          <a data-free-hub-link="cyber" data-track="free_hub_footer_cyber" href="https://ishay-abakeev.github.io/cyber-security20940/" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-white font-semibold">תרגול אבטחת מידע בחינם</a>
-          <a href="https://calendar.app.google/VSazK9vu6TyBUxKq8" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-white font-semibold">שיעור פרטי</a>
-          <a data-wa-base="היי ישי, אשמח לפרטים על קורסי האוניברסיטה הפתוחה" data-track="wa_footer" href="https://wa.me/972533400746" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold">WhatsApp</a>
+    <footer class="site-foot">
+      <div class="wrap">
+        <b>בדרך ל-100 · ישי אבקייב</b>
+        <p>מיזם עזר עצמאי, לא קשור רשמית לאוניברסיטה הפתוחה. ההתקדמות נשמרת רק בדפדפן שלכם.</p>
+        <div class="foot-links">
+          <button type="button" id="btn-footer-portal">אני כבר תלמיד</button>
+          <a data-free-hub-link="python" data-track="free_hub_footer_python" href="https://ishay-abakeev.github.io/python-20605-6/" target="_blank" rel="noopener noreferrer">סיכום ותרגול פייתון חינם</a>
+          <a data-free-hub-link="qa" data-track="free_hub_footer_qa" href="https://ishay-abakeev.github.io/qa-20946/" target="_blank" rel="noopener noreferrer">סיכום ותרגול בדיקת תוכנה חינם</a>
+          <a data-free-hub-link="cyber" data-track="free_hub_footer_cyber" href="https://ishay-abakeev.github.io/cyber-security20940/" target="_blank" rel="noopener noreferrer">סיכום ותרגול אבטחת מידע חינם</a>
+          <a data-wa-base="היי ישי, אשמח לפרטים על קורסי האוניברסיטה הפתוחה" data-track="wa_footer" href="https://wa.me/972533400746" target="_blank" rel="noopener noreferrer">וואטסאפ</a>
         </div>
       </div>
     </footer>
-
-    <!-- Desktop Subtle Floating WhatsApp Helper (#home only) -->
-    <a id="desktop-wa-float" data-wa-base="היי ישי, יש לי שאלה קצרה לגבי הקורסים בפתוחה" data-track="wa_float" href="https://wa.me/972533400746" target="_blank" rel="noopener noreferrer" aria-label="שאלה בוואטסאפ" class="hidden md:inline-flex fixed bottom-5 left-5 z-30 items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-lg shadow-emerald-900/25 transition">
-      <span>💬</span>
-      <span>יש שאלה? דברו איתי</span>
-    </a>
-
-    <!-- Smart Mobile Contextual Sticky Bar (shown after #free-section, hidden in modals/bundles/portal) -->
-    <div id="mobile-sticky-bar" style="padding-bottom: calc(0.625rem + env(safe-area-inset-bottom));" class="hidden md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 shadow-2xl px-4 pt-2.5">
-      <div class="flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <div id="msb-title" class="font-extrabold text-slate-900 text-xs truncate">פייתון מלא · 20605 / 20606</div>
-          <div id="msb-sub" class="text-[11px] text-slate-500 truncate">54 שיעורים · 4 מבחנים · גישה ללא הגבלה</div>
-        </div>
-        <a id="msb-wa-btn" data-track="wa_mobile_sticky" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition whitespace-nowrap">
-          <span>פרטים בוואטסאפ ↗</span>
-        </a>
-      </div>
-    </div>
   </div>
 
   <!-- ==================== PAID STUDENT PORTAL VIEW (#portal-*) ==================== -->
@@ -1298,18 +964,18 @@
         activeLesson: 'bg-blue-50 border-r-4 border-blue-600 text-blue-950'
       },
       indigo: {
-        badge: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-        ring: 'border-indigo-200 hover:border-indigo-400',
-        btn: 'bg-indigo-600 hover:bg-indigo-700 text-white',
-        bar: 'bg-indigo-600',
-        activeLesson: 'bg-indigo-50 border-r-4 border-indigo-600 text-indigo-950'
+        badge: 'bg-violet-50 text-violet-700 border-violet-200',
+        ring: 'border-violet-200 hover:border-violet-400',
+        btn: 'bg-violet-600 hover:bg-violet-700 text-white',
+        bar: 'bg-violet-600',
+        activeLesson: 'bg-violet-50 border-r-4 border-violet-600 text-violet-950'
       },
       emerald: {
-        badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        ring: 'border-emerald-200 hover:border-emerald-400',
-        btn: 'bg-emerald-600 hover:bg-emerald-700 text-white',
-        bar: 'bg-emerald-600',
-        activeLesson: 'bg-emerald-50 border-r-4 border-emerald-600 text-emerald-950'
+        badge: 'bg-orange-50 text-orange-700 border-orange-200',
+        ring: 'border-orange-200 hover:border-orange-400',
+        btn: 'bg-orange-600 hover:bg-orange-700 text-white',
+        bar: 'bg-orange-600',
+        activeLesson: 'bg-orange-50 border-r-4 border-orange-600 text-orange-950'
       }
     };
 
@@ -1481,36 +1147,7 @@
       updateMobileStickyBar();
     }
 
-    function updateMobileStickyBar() {
-      const bar = document.getElementById('mobile-sticky-bar');
-      if (!bar) return;
-      if (activeView !== 'home' || isAnyModalOpen() || window.innerWidth >= 768) {
-        bar.classList.add('hidden');
-        return;
-      }
-      const freeEl = document.getElementById('free-section');
-      const bundleEl = document.getElementById('bundles-section');
-      const freeRect = freeEl ? freeEl.getBoundingClientRect() : null;
-      const bundleRect = bundleEl ? bundleEl.getBoundingClientRect() : null;
-      const passedFree = freeRect && freeRect.bottom < 120;
-      const inBundles = bundleRect && bundleRect.top < window.innerHeight - 60 && bundleRect.bottom > 80;
-      if (!passedFree || inBundles) {
-        bar.classList.add('hidden');
-        return;
-      }
-      if (lastViewedCourseId && CATALOG[lastViewedCourseId]) {
-        const c = CATALOG[lastViewedCourseId];
-        const totalLessons = getFlatLessons(c.id).length;
-        document.getElementById('msb-title').textContent = c.shortName + ' · ' + c.codes;
-        document.getElementById('msb-sub').textContent = '349 ₪ חד־פעמי · ' + totalLessons + ' שיעורים · גישה ללא הגבלה';
-        document.getElementById('msb-wa-btn').href = buildWaUrl('היי ישי, אשמח לפרטים על הקורס המלא: ' + c.shortName + ' (' + c.codes + ')');
-      } else {
-        document.getElementById('msb-title').textContent = 'קורסי האוניברסיטה הפתוחה';
-        document.getElementById('msb-sub').textContent = '349 ₪ לקורס · 2 ב-650 ₪ · 3 ב-800 ₪';
-        document.getElementById('msb-wa-btn').href = buildWaUrl('היי ישי, אשמח לפרטים על קורסי האוניברסיטה הפתוחה');
-      }
-      bar.classList.remove('hidden');
-    }
+    function updateMobileStickyBar() {}
 
     function escapeHtml(str) {
       return String(str)
@@ -1546,61 +1183,23 @@
 
     function renderStorefrontCards() {
       const grid = document.getElementById('courses-grid');
+      const NAMES = { python: 'פייתון', qa: 'בדיקת תוכנה', cyber: 'אבטחת מידע' };
       grid.innerHTML = COURSE_ORDER.map((cid) => {
         const c = CATALOG[cid];
-        const acc = ACCENT_MAP[c.accent];
         const totalLessons = getFlatLessons(cid).length;
-        const totalPdfs = c.pdfs.length;
         const watchedCount = countValidWatched(cid);
-        const hasDoc = c.pdfs.some((p) => p.type === 'doc');
-        const pdfChipLabel = hasDoc ? `${totalPdfs} סיכומים ו-PDF` : `${totalPdfs} קובצי PDF`;
         const directWaUrl = buildWaUrl('היי ישי, אשמח להצטרף לקורס המלא: ' + c.shortName + ' (' + c.codes + ') — 349 ₪');
-        const progressBadge = watchedCount > 0
-          ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-num" dir="ltr">${watchedCount} / ${totalLessons} ✓</span>`
-          : '';
-
         return `
-          <article id="course-card-${cid}" class="bg-white rounded-3xl border ${acc.ring} shadow-sm hover:shadow-md transition-all duration-300 p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${acc.badge}">${escapeHtml(c.badge)}</span>
-                <span class="font-num text-xs font-extrabold text-slate-500" dir="ltr">${escapeHtml(c.codes)}</span>
-              </div>
-              <h3 class="text-xl font-black text-slate-900 leading-snug mb-2">${escapeHtml(c.title)}</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">${escapeHtml(c.summary)}</p>
-
-              <div class="flex flex-wrap gap-1.5 mb-4">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">${totalLessons} שיעורי וידאו · ${fmtHours(courseTotalMinutes(cid))} שעות</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">${pdfChipLabel}</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">${escapeHtml(c.examCount)}</span>
-                ${progressBadge}
-              </div>
-
-              <ul class="space-y-2 mb-6 text-xs text-slate-600 leading-relaxed">
-                ${c.highlights.map((h) => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold shrink-0">✓</span><span>${escapeHtml(h)}</span></li>`).join('')}
-              </ul>
+          <article id="course-card-${cid}" class="card course-${cid}">
+            <div class="card-top"><span class="code-tag" dir="ltr">${escapeHtml(c.codes)}</span>${watchedCount > 0 ? `<span class="progress-note" dir="ltr">${watchedCount} / ${totalLessons} ✓</span>` : ''}</div>
+            <h3>${NAMES[cid]}</h3>
+            <p class="included"><b>${totalLessons} שיעורי וידאו</b> (${fmtHours(courseTotalMinutes(cid))} שעות) · <b>${escapeHtml(c.examCount)}</b> · ${c.pdfs.length} סיכומים וקובצי PDF</p>
+            <div class="actions">
+              <div class="price-row"><span class="price">349 ₪</span><span class="price-note">חד־פעמי · גישה בלי הגבלת זמן</span></div>
+              <a data-track="wa_course_card_${cid}" href="${directWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-green">להצטרפות בוואטסאפ ↗</a>
+              <button type="button" data-open-course-modal="${cid}" data-track="course_card_syllabus_${cid}" class="syllabus-link">סילבוס מלא</button>
             </div>
-
-            <div class="space-y-2 pt-4 border-t border-slate-100">
-              <div class="flex items-baseline justify-between gap-2 pb-1">
-                <div class="flex items-baseline gap-1.5">
-                  <span class="font-num text-2xl font-black text-slate-900">349 ₪</span>
-                  <span class="text-[11px] font-semibold text-slate-500">תשלום חד־פעמי</span>
-                </div>
-                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">גישה ללא הגבלה</span>
-              </div>
-              <button type="button" data-open-free-player="${cid}" data-track="course_card_sample_${cid}" class="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold shadow-sm transition">▶ לצפייה בחינם</button>
-              <a data-track="wa_course_card_${cid}" href="${directWaUrl}" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm transition">
-                <span>💬 להצטרפות בוואטסאפ · 349 ₪</span>
-              </a>
-              <div class="flex items-center justify-center gap-4 pt-1 text-xs font-bold">
-                <button type="button" data-open-course-modal="${cid}" data-track="course_card_syllabus_${cid}" class="text-blue-700 hover:text-blue-900 underline underline-offset-2">סילבוס מלא</button>
-                ${LIVE_FREE_HUBS[cid] && c.freeHubUrl ? `<a data-track="free_hub_${cid}" href="${appendSrcParam(c.freeHubUrl)}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:text-emerald-900 underline underline-offset-2">אתר תרגול בחינם ↗</a>` : ''}
-              </div>
-              <div class="text-[11px] text-center text-slate-500 pt-0.5">תשלום חד־פעמי · גישה ללא הגבלת זמן · בלי מנוי</div>
-            </div>
-          </article>
-        `;
+          </article>`;
       }).join('');
     }
 
@@ -1612,13 +1211,7 @@
       checks.forEach((ch) => {
         const card = ch.closest('.bundle-opt');
         const c = CATALOG[ch.value];
-        const activeBorder = c.accent === 'blue' ? 'border-blue-500' : (c.accent === 'indigo' ? 'border-indigo-500' : 'border-emerald-500');
-        card.classList.remove('border-blue-500', 'border-indigo-500', 'border-emerald-500', 'border-slate-200', 'shadow-sm');
-        if (ch.checked) {
-          card.classList.add(activeBorder, 'shadow-sm');
-        } else {
-          card.classList.add('border-slate-200');
-        }
+        card.style.borderColor = ch.checked ? 'var(--c)' : '';
       });
 
       const titleEl = document.getElementById('bundle-summary-title');
@@ -2574,8 +2167,8 @@
         document.getElementById('import-confirm-box').classList.add('hidden');
       });
 
-      ['btn-open-portal-picker', 'btn-callout-portal', 'btn-footer-portal'].forEach((id) => {
-        document.getElementById(id).addEventListener('click', openPortalPicker);
+      ['btn-open-portal-picker', 'btn-footer-portal'].forEach((id) => {
+        const el = document.getElementById(id); if (el) el.addEventListener('click', openPortalPicker);
       });
       document.getElementById('btn-dismiss-onboarding').addEventListener('click', () => {
         document.getElementById('portal-onboarding').classList.add('hidden');
@@ -2604,9 +2197,7 @@
         document.querySelectorAll('.timing-chip').forEach((c) => {
           const active = c.getAttribute('data-exam-timing') === selectedExamTiming;
           c.setAttribute('aria-pressed', active ? 'true' : 'false');
-          c.className = active
-            ? 'timing-chip min-h-[44px] px-3.5 py-2 rounded-xl border border-blue-600 bg-blue-600 text-xs font-bold text-white transition shadow-sm'
-            : 'timing-chip min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-blue-400 text-xs font-bold text-slate-700 transition';
+          c.className = active ? 'timing-chip active' : 'timing-chip';
         });
         updateBundleBuilder();
       });
@@ -2646,8 +2237,8 @@
           const card = document.getElementById('course-card-' + cid);
           if (card) {
             card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            card.classList.add('ring-4', 'ring-blue-400', 'scale-[1.01]');
-            setTimeout(() => card.classList.remove('ring-4', 'ring-blue-400', 'scale-[1.01]'), 1600);
+            card.classList.add('is-highlighted');
+            setTimeout(() => card.classList.remove('is-highlighted'), 1600);
           }
           updateMobileStickyBar();
           return;
@@ -2908,15 +2499,15 @@
         const heroCtaArr = document.getElementById('hero-primary-cta-arrow');
         if (heroCta && heroCtaTxt && heroCtaArr && FREE_LESSONS[URL_COURSE]) {
           heroCta.href = '#portal-' + URL_COURSE + '/' + FREE_LESSONS[URL_COURSE].ids[0];
-          heroCtaTxt.textContent = 'לצפייה בשיעורים פתוחים בחינם — ' + c.shortName;
+          heroCtaTxt.textContent = 'צפייה בחינם — ' + c.shortName;
           heroCtaArr.textContent = '▶';
         }
         const freeCard = document.getElementById('free-card-' + URL_COURSE);
-        if (freeCard) freeCard.classList.add('ring-2', 'ring-emerald-500', 'shadow-md');
+        if (freeCard) freeCard.classList.add('is-highlighted');
         const banner = document.getElementById('course-deeplink-banner');
         const btxt = document.getElementById('course-deeplink-text');
         if (banner && btxt) {
-          btxt.textContent = 'הגעתם לקורס ' + c.shortName + ' (' + c.codes + ') — הדגשנו לכם את התרגול החינמי והקורס המלא למטה.';
+          btxt.textContent = 'הגעתם לקורס ' + c.shortName + ' — הדגשנו אותו למטה.';
           banner.classList.remove('hidden');
         }
       }
@@ -2925,7 +2516,7 @@
       renderStorefrontCards();
       if (URL_COURSE) {
         const card = document.getElementById('course-card-' + URL_COURSE);
-        if (card) card.classList.add('ring-2', 'ring-blue-500', 'shadow-md');
+        if (card) card.classList.add('is-highlighted');
       }
       applyRoute();
       updateMobileStickyBar();
