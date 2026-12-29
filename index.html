@@ -81,6 +81,44 @@
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    /* ===== Unified design system ===== */
+    :root {
+      --ink: #0f172a; --muted: #475569; --line: #e2e8f0;
+      --accent: #059669; --accent-dark: #047857; --accent-soft: #ecfdf5;
+      --radius: 18px; --shadow: 0 10px 30px rgba(15,23,42,.08);
+      --shadow-lg: 0 24px 50px rgba(15,23,42,.16);
+    }
+    body { background: #f6f8f7; }
+    h1, h2, h3 { letter-spacing: -0.01em; }
+    section { scroll-margin-top: 84px; }
+    .hero-free-chip {
+      display: inline-flex; align-items: center; gap: .35rem;
+      padding: .45rem .8rem; border-radius: 999px;
+      background: rgba(16,185,129,.16); border: 1px solid rgba(52,211,153,.45);
+      color: #a7f3d0; font-size: .82rem; font-weight: 800;
+    }
+    .rounded-3xl, .rounded-2xl { border-radius: var(--radius) !important; }
+    .shadow-sm { box-shadow: var(--shadow) !important; }
+    .shadow-md, .shadow-lg, .shadow-xl { box-shadow: var(--shadow-lg) !important; }
+    .bg-blue-600, .bg-indigo-600 { background-color: var(--accent) !important; }
+    .hover\:bg-blue-500:hover, .hover\:bg-indigo-500:hover { background-color: #10b981 !important; }
+    .hover\:bg-blue-700:hover, .hover\:bg-indigo-700:hover { background-color: var(--accent-dark) !important; }
+    .text-blue-700, .text-indigo-700, .hover\:text-blue-700:hover { color: var(--accent-dark) !important; }
+    .border-blue-200, .border-indigo-200 { border-color: #a7f3d0 !important; }
+    .bg-blue-50, .bg-indigo-50 { background-color: var(--accent-soft) !important; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(16,185,129,.55); outline-offset: 2px;
+    }
+    #free-section .rounded-3xl, #courses-section article, #trust-section .rounded-3xl {
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    @media (hover: hover) {
+      #free-section .rounded-3xl:hover, #courses-section article:hover {
+        transform: translateY(-3px); box-shadow: var(--shadow-lg) !important;
+      }
+    }
+    ::selection { background: #a7f3d0; color: var(--ink); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .fade-in { animation: none; }
@@ -165,20 +203,16 @@
             שיעורים פתוחים בחינם — <span class="text-emerald-400">וכל מה שצריך למבחן</span>
           </h1>
           <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-5 max-w-2xl">
-            מתחילים מצפייה חופשית בשיעורים ופתרונות מבחן פתוחים בחינם לקורסים <span class="text-white font-bold">פייתון (20605 / 20606)</span>, <span class="text-white font-bold">בדיקת תוכנה (20946)</span> ו<span class="text-white font-bold">אבטחת המרחב המקוון (20940)</span> — וכשרוצים את כל החומר המסודר ופתרונות המבחנים המלאים, מצטרפים לקורס המוקלט.
+            מתחילים בחינם, בלי הרשמה: שיעורים ופתרונות מבחן פתוחים לצפייה חופשית לקורסים <span class="text-white font-bold">פייתון (20605 / 20606)</span>, <span class="text-white font-bold">בדיקת תוכנה (20946)</span> ו<span class="text-white font-bold">אבטחת המרחב המקוון (20940)</span> . קודם מתרשמים מההסבר, ורק אחר כך מחליטים אם להמשיך לקורס המלא.
           </p>
-          <div class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-emerald-200 mb-6">
-            <span>💳 קורס מלא: <strong class="text-white font-num">349 ₪</strong> חד־פעמי</span>
-            <span class="text-white/40">·</span>
-            <span>2 קורסים <strong class="text-white font-num">650 ₪</strong></span>
-            <span class="text-white/40">·</span>
-            <span>3 קורסים <strong class="text-white font-num">800 ₪</strong></span>
-            <span class="text-white/40">·</span>
-            <span>גישה ללא הגבלת זמן</span>
+          <div class="flex flex-wrap items-center gap-2 mb-7" aria-label="מה פתוח בחינם">
+            <span class="hero-free-chip">🎁 שיעורים פתוחים בחינם</span>
+            <span class="hero-free-chip">📝 אתרי סיכום ותרגול</span>
+            <span class="hero-free-chip">✅ בלי הרשמה</span>
+            <span class="hero-free-chip">▶ מתחילים לצפות מיד</span>
           </div>
-          <p class="text-sm sm:text-base font-bold text-white bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 mb-6 max-w-2xl leading-relaxed">חינם: שיעורים פתוחים ואתרי תרגול. בתשלום חד־פעמי: כל השיעורים, המבחנים וה־PDF, גישה ללא הגבלת זמן.</p>
           <div class="flex flex-wrap items-center gap-3">
-            <a id="hero-primary-cta" data-track="hero_primary_cta" href="#free-section" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-900/30 transition">
+            <a id="hero-primary-cta" data-track="hero_primary_cta" href="#free-section" class="btn-primary inline-flex items-center justify-center gap-2 min-h-[54px] px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base sm:text-lg shadow-xl shadow-emerald-950/40 transition">
               <span id="hero-primary-cta-text">לשיעורים הפתוחים בחינם</span>
               <span id="hero-primary-cta-arrow">↓</span>
             </a>
@@ -230,15 +264,15 @@
             <div id="free-card-python" class="bg-white rounded-3xl border border-emerald-200/80 shadow-sm hover:shadow-md transition p-5 sm:p-6 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">4 שיעורים + אתר תרגול</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">6 שיעורים + אתר תרגול</span>
                   <span class="font-num text-xs font-extrabold text-slate-500" dir="ltr">20605 / 20606</span>
                 </div>
-                <h3 class="text-lg font-black text-slate-900 mb-1.5">פייתון — מבחן 25ב1 פתור בחינם</h3>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">4 שיעורי וידאו פתוחים בנגן הקורס עם פתרון מלא צעד־אחר־צעד של מבחן 25ב1 — בלי צורך בהרשמה.</p>
+                <h3 class="text-lg font-black text-slate-900 mb-1.5">פייתון — 2 שיעורי הקדמה + מבחן 25ב1 פתור בחינם</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">מתחילים מההתחלה: סוגי משתנים, הזחה ותנאים, ואז פתרון מלא צעד־אחר־צעד של מבחן 25ב1. 6 שיעורים פתוחים בנגן, בלי הרשמה.</p>
               </div>
               <div class="space-y-2">
                 <button type="button" data-open-free-player="python" data-track="free_sample_python" class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
-                  <span>▶ לצפייה במבחן 25ב1 פתור בחינם (4 שיעורים)</span>
+                  <span>▶ לצפייה בחינם (6 שיעורים)</span>
                 </button>
                 <a data-free-hub-link="python" data-track="free_hub_python" href="https://ishay-abakeev.github.io/python-20605-6/" target="_blank" rel="noopener noreferrer" class="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 text-xs font-extrabold transition">אתר הסיכומים והתרגול החינמי ↗</a>
                 <button type="button" data-focus-course="python" data-track="free_focus_python" class="w-full min-h-[44px] px-3 py-2.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-blue-800 text-xs font-extrabold transition">רוצים גם את כל 54 השיעורים ופתרון 4 מבחנים? ↓</button>
@@ -330,14 +364,14 @@
               </div>
               <h3 class="text-xl sm:text-2xl font-extrabold mb-2">צפו בשיעורים לדוגמה — ממש מתוך נגן הקורס</h3>
               <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                פתחנו לצפייה חופשית (ללא הרשמה) את כל מבחן 25ב1 בפייתון, פרק 1 המלא בבדיקת תוכנה, ופרק 1 + פתרון RSA באבטחת מידע. וברגע שמצטרפים לקורס — כל שאר השיעורים באותו הנגן נפתחים לצפייה מיד.
+                פתחנו לצפייה חופשית (ללא הרשמה) בפייתון את 2 שיעורי ההקדמה ואת כל מבחן 25ב1, פרק 1 המלא בבדיקת תוכנה, ופרק 1 + פתרון RSA באבטחת מידע. וברגע שמצטרפים לקורס — כל שאר השיעורים באותו הנגן נפתחים לצפייה מיד.
               </p>
             </div>
             <button type="button" id="btn-callout-portal" class="shrink-0 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-bold transition self-start lg:self-center">כבר רשומים? כניסה לכל הקורסים</button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <button type="button" data-open-free-player="python" data-track="sample_callout_python" class="min-h-[48px] px-4 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold text-right flex items-center justify-between gap-2 transition shadow-sm">
-              <span>▶ פייתון: מבחן 25ב1 מלא (4 שיעורים)</span>
+              <span>▶ פייתון: הקדמה + מבחן 25ב1 (6 שיעורים)</span>
               <span class="shrink-0">←</span>
             </button>
             <button type="button" data-open-free-player="qa" data-track="sample_callout_qa" class="min-h-[48px] px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold text-right flex items-center justify-between gap-2 transition shadow-sm">
@@ -790,7 +824,7 @@
               <div class="max-w-lg w-full space-y-3 sm:space-y-4">
                 <div class="text-3xl" aria-hidden="true">🔒</div>
                 <h2 id="locked-lesson-title" class="text-lg sm:text-2xl font-black leading-snug">שיעור מהקורס המלא</h2>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">השיעור הזה חלק מהקורס המלא. הסילבוס והשיעורים הפתוחים בחינם גלויים לכולם.</p>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">השיעור הזה חלק מהקורס המלא. תלמידים מאשרים פעם אחת בלבד, ואז כל השיעורים נפתחים ישירות מה-Drive לפי ה-Gmail שלהם.</p>
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
                   <button type="button" id="btn-locked-open" data-track="locked_open_as_student" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-sm font-extrabold transition">אני תלמיד — פתחו את השיעור</button>
                   <a id="locked-wa-btn" data-track="wa_locked_lesson" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition">💬 להצטרפות · 349 ₪</a>
@@ -805,6 +839,7 @@
           <div class="rounded-xl bg-slate-900/5 border border-slate-200/90 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
             <span id="player-help-text" class="font-medium">הסרטון לא נטען או מופיעה בקשת גישה?</span>
             <div class="flex items-center gap-2">
+              <button type="button" id="btn-reset-student" class="hidden min-h-[36px] inline-flex items-center px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 underline font-semibold transition">לא תלמיד? איפוס</button>
               <a id="btn-help-open-drive" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[36px] inline-flex items-center px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold transition">פתח ב-Drive ↗</a>
               <a id="btn-help-wa" data-track="wa_player_help" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[36px] inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">עזרה בוואטסאפ ↗</a>
             </div>
@@ -1153,9 +1188,9 @@
     const SITE_BASE = 'https://ishay-abakeev.github.io/courses/';
     const FREE_LESSONS = {
       python: {
-        ids: ['m5b1_01', 'm5b1_02', 'm5b1_03', 'm5b1_04'],
-        btnLabel: '▶ צפו במבחן 25ב1 פתור בחינם (4 שיעורים)',
-        shortLabel: 'מבחן 25ב1 פתור (4 שיעורים בחינם)'
+        ids: ['m1_01', 'm1_02', 'm5b1_01', 'm5b1_02', 'm5b1_03', 'm5b1_04'],
+        btnLabel: '▶ לצפייה בחינם: 2 שיעורי הקדמה + מבחן 25ב1 (6 שיעורים)',
+        shortLabel: '2 שיעורי הקדמה + מבחן 25ב1 פתור (6 שיעורים בחינם)'
       },
       qa: {
         ids: ['qa_m1_01', 'qa_m1_02', 'qa_m1_03', 'qa_m1_04', 'qa_m1_05'],
@@ -1848,6 +1883,22 @@
       return { type: 'course_end' };
     }
 
+    const STUDENT_CONFIRMED_KEY = 'openu_student_confirmed_v1';
+    function isStudentConfirmed() {
+      try { return localStorage.getItem(STUDENT_CONFIRMED_KEY) === '1'; } catch (e) { return false; }
+    }
+    function setStudentConfirmed(on) {
+      try {
+        if (on) localStorage.setItem(STUDENT_CONFIRMED_KEY, '1');
+        else localStorage.removeItem(STUDENT_CONFIRMED_KEY);
+      } catch (e) {}
+      updateStudentResetVisibility();
+    }
+    function updateStudentResetVisibility() {
+      const el = document.getElementById('btn-reset-student');
+      if (el) el.classList.toggle('hidden', !isStudentConfirmed());
+    }
+
     function hideLockedOverlay() {
       const ov = document.getElementById('locked-overlay');
       if (ov) ov.classList.add('hidden');
@@ -1883,7 +1934,9 @@
       const directUrl = 'https://drive.google.com/file/d/' + lesson.driveId + '/view';
       const iframe = document.getElementById('drive-player-iframe');
       const lessonIsFree = isFreeLesson(activeCourseId, lesson.id);
-      if (lessonIsFree) {
+      if (lessonIsFree || isStudentConfirmed()) {
+        // Free lesson, or a student who confirmed once: load straight from Drive.
+        // Real protection is the Gmail permission in Drive, not this button.
         hideLockedOverlay();
         if (iframe.src !== previewUrl) iframe.src = previewUrl;
       } else {
@@ -1913,7 +1966,9 @@
       if (helpTxt) {
         helpTxt.textContent = isFree
           ? 'שיעור זה פתוח בחינם. אם יש עיכוב בטעינה בנייד — פתחו ישירות ב-Drive:'
-          : 'שיעור מהקורס המלא. תלמידים: ודאו חיבור ל-Gmail שאיתו נרשמתם, ואז לחצו «אני תלמיד» על הנגן.';
+          : (isStudentConfirmed()
+            ? 'שיעור מהקורס המלא. מופיעה בקשת גישה? ודאו חיבור ל-Gmail שאיתו נרשמתם:'
+            : 'שיעור מהקורס המלא. תלמידים: ודאו חיבור ל-Gmail שאיתו נרשמתם, ואז לחצו «אני תלמיד» על הנגן.');
       }
 
       document.getElementById('lesson-module-badge').textContent = lesson.moduleTitle;
@@ -2489,6 +2544,7 @@
         lockedOpenBtn.addEventListener('click', () => {
           const url = lockedOpenBtn.dataset.previewUrl;
           if (!url) return;
+          setStudentConfirmed(true);
           hideLockedOverlay();
           const iframe = document.getElementById('drive-player-iframe');
           if (iframe.src !== url) iframe.src = url;
@@ -2496,10 +2552,20 @@
         });
       }
 
+      const resetStudentBtn = document.getElementById('btn-reset-student');
+      if (resetStudentBtn) {
+        resetStudentBtn.addEventListener('click', () => {
+          setStudentConfirmed(false);
+          showToast('אישור התלמיד אופס');
+          if (activeLessonId) selectLesson(activeLessonId, false, false);
+        });
+      }
+      updateStudentResetVisibility();
       document.getElementById('sample-end-continue-paid').addEventListener('click', () => {
         const flat = getFlatLessons(activeCourseId);
         const idx = flat.findIndex((l) => l.id === activeLessonId);
         hideSampleEndOverlay();
+        setStudentConfirmed(true);
         if (idx >= 0 && idx < flat.length - 1) selectLesson(flat[idx + 1].id, true);
       });
       document.getElementById('btn-confirm-import-yes').addEventListener('click', commitPendingImport);
