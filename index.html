@@ -502,7 +502,7 @@
           <div class="rounded-xl bg-slate-900/5 border border-slate-200/90 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
             <div class="min-w-0">
               <span id="player-help-text" class="font-medium">הסרטון לא נטען או מופיעה בקשת גישה?</span>
-              <p class="mt-1 text-slate-500">אם המסך שחור, בדקו שאתם מחוברים לגוגל עם ה-Gmail שקיבל גישה.</p>
+              <p id="player-gmail-help" class="hidden mt-1 text-slate-500">אם המסך שחור, בדקו שאתם מחוברים לגוגל עם ה-Gmail שקיבל גישה.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="btn-reset-student" class="hidden min-h-[44px] inline-flex items-center px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 underline font-semibold transition">לא תלמיד? איפוס</button>
@@ -1544,6 +1544,8 @@
       if (sideWa) sideWa.href = helpWaUrl;
 
       const isFree = isFreeLesson(activeCourseId, lesson.id);
+      const gmailHelp = document.getElementById('player-gmail-help');
+      if (gmailHelp) gmailHelp.classList.toggle('hidden', isFree);
       const helpTxt = document.getElementById('player-help-text');
       if (helpTxt) {
         helpTxt.textContent = isFree
