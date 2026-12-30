@@ -92,6 +92,9 @@
     .hero p{margin-top:1rem;font-size:1.05rem;line-height:1.65;color:var(--muted);max-width:38rem;font-weight:500}
     @media(min-width:640px){.hero p{font-size:1.2rem}}
     .hero .btn{width:auto;display:inline-flex;margin-top:1.7rem;padding:.85rem 2.1rem;font-size:1.05rem;min-height:54px}
+    .hero-grid{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
+    .hero-img{width:100%;max-width:100%;height:auto;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);display:block}
+    @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
     .deeplink.hidden,#bundle-price-badge.hidden{display:none!important}
     .deeplink{margin-top:1.1rem;display:inline-flex;gap:.4rem;align-items:center;background:#fff;border:1px solid #9fd8bf;color:var(--deep);border-radius:12px;padding:.55rem .9rem;font-size:.88rem;font-weight:700}
     .sec{padding:2.8rem 0}
@@ -186,8 +189,8 @@
           <span><b>בדרך ל-100</b><span>האוניברסיטה הפתוחה</span></span>
         </a>
         <nav class="head-nav" aria-label="ניווט">
-          <a href="#free-section">בחירת קורס</a>
           <a href="#how-section">אפשרויות</a>
+          <a href="#free-section">בחירת קורס</a>
           <a href="#courses-section">הקורס המלא</a>
           <a href="#faq-section">שאלות</a>
         </nav>
@@ -200,8 +203,8 @@
         </div>
       </div>
       <div id="mobile-menu" class="hidden mobile-menu">
-        <a href="#free-section" class="mobile-nav-link">בחירת קורס</a>
         <a href="#how-section" class="mobile-nav-link">אפשרויות</a>
+        <a href="#free-section" class="mobile-nav-link">בחירת קורס</a>
         <a href="#courses-section" class="mobile-nav-link">הקורס המלא</a>
         <a href="#faq-section" class="mobile-nav-link">שאלות</a>
         <p>הקורסים המוקלטים בתשלום. הכניסה לפי ה-Gmail שנרשמתם איתו.</p>
@@ -216,56 +219,20 @@
     </div>
 
     <section class="hero">
-      <div class="wrap">
-        <h1>החינם עוזר באמת.<br><span class="hl">הקורס המלא חוסך זמן.</span></h1>
-        <p>סיכום, תרגול ושיעורים פתוחים בחינם, בלי חובה להמשיך. הקורס המלא למי שרוצה את הכול מסודר, מובן וחוסך זמן.</p>
-        <a id="hero-primary-cta" data-track="hero_primary_cta" href="#free-section" class="btn btn-green">
-          <span id="hero-primary-cta-text">בחירת קורס והתחלה בחינם</span><span id="hero-primary-cta-arrow">↓</span>
-        </a>
-        <div><div id="course-deeplink-banner" class="hidden deeplink"><span id="course-deeplink-text"></span></div></div>
+      <div class="wrap hero-grid">
+        <div>
+          <h1>כל החומר ללמידה ולמבחן, <span class="hl">מסודר במקום אחד.</span></h1>
+          <p>סיכומים, תרגול ושיעורים פתוחים בחינם, בלי הרשמה. הקורס המלא למי שרוצה את הכול מסודר, מובן וחוסך זמן.</p>
+          <a id="hero-primary-cta" data-track="hero_primary_cta" href="#free-section" class="btn btn-green">
+            <span id="hero-primary-cta-text">בחירת קורס והתחלה בחינם</span><span id="hero-primary-cta-arrow">↓</span>
+          </a>
+          <div><div id="course-deeplink-banner" class="hidden deeplink"><span id="course-deeplink-text"></span></div></div>
+        </div>
+        <img class="hero-img" src="https://drive.google.com/thumbnail?id=1Tdq9TaTN4Wn6ssIhwvJovRr6bJ72qQSw&amp;sz=w1200" alt="בדרך ל-100 — קורסי עזר לאוניברסיטה הפתוחה" loading="eager" />
       </div>
     </section>
 
     <main class="flex-1">
-      <section id="free-section" class="sec" style="padding-top:1rem">
-        <div class="wrap">
-          <h2>בוחרים קורס</h2>
-          <p class="sec-sub">שלוש אפשרויות בכל קורס. בוחרים מה שמתאים לכם.</p>
-          <div class="grid3">
-            <article id="free-card-python" class="card course-python">
-              <div class="card-top"><span class="code-tag" dir="ltr">20605 / 20606</span><span class="free-tag">5 שיעורים בחינם</span></div>
-              <h3>פייתון</h3>
-              <p class="desc">מהיסודות ועד רקורסיה ומבחנים. בחינם: שיעור הקדמה ומבחן 25ב1 פתור מלא.</p>
-              <div class="actions">
-                <a data-free-hub-link="python" data-track="free_hub_python" href="https://ishay-abakeev.github.io/python-20605-6/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">סיכום ותרגול חינם</a>
-                <button type="button" data-open-free-player="python" data-track="free_sample_python" class="btn btn-green">צפייה בחינם</button>
-                <button type="button" data-focus-course="python" data-track="free_focus_python" class="btn btn-outline">קורס מלא בתשלום</button>
-              </div>
-            </article>
-            <article id="free-card-qa" class="card course-qa">
-              <div class="card-top"><span class="code-tag" dir="ltr">20946</span><span class="free-tag">5 שיעורים בחינם</span></div>
-              <h3>בדיקת תוכנה</h3>
-              <p class="desc">כיסויים, גרפים ומכונות מצבים. בחינם: כל פרק 1 פתוח לצפייה.</p>
-              <div class="actions">
-                <a data-free-hub-link="qa" data-track="free_hub_qa" href="https://ishay-abakeev.github.io/qa-20946/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">סיכום ותרגול חינם</a>
-                <button type="button" data-open-free-player="qa" data-track="free_sample_qa" class="btn btn-green">צפייה בחינם</button>
-                <button type="button" data-focus-course="qa" data-track="free_focus_qa" class="btn btn-outline">קורס מלא בתשלום</button>
-              </div>
-            </article>
-            <article id="free-card-cyber" class="card course-cyber">
-              <div class="card-top"><span class="code-tag" dir="ltr">20940</span><span class="free-tag">5 שיעורים בחינם</span></div>
-              <h3>אבטחת מידע</h3>
-              <p class="desc">הצפנה, אימות ובקרת גישה. בחינם: 5 שיעורי הקדמה מפרקים 1–4.</p>
-              <div class="actions">
-                <a data-free-hub-link="cyber" data-track="free_hub_cyber" href="https://ishay-abakeev.github.io/cyber-security20940/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">סיכום ותרגול חינם</a>
-                <button type="button" data-open-free-player="cyber" data-track="free_sample_cyber" class="btn btn-green">צפייה בחינם</button>
-                <button type="button" data-focus-course="cyber" data-track="free_focus_cyber" class="btn btn-outline">קורס מלא בתשלום</button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section id="how-section" class="sec">
         <div class="wrap">
           <h2>אפשרויות בכל קורס</h2>
@@ -276,6 +243,46 @@
           </div>
         </div>
       </section>
+
+      <section id="free-section" class="sec" style="padding-top:1rem">
+        <div class="wrap">
+          <h2>בוחרים קורס</h2>
+          <p class="sec-sub">בוחרים קורס ומתחילים.</p>
+          <div class="grid3">
+            <article id="free-card-python" class="card course-python">
+              <div class="card-top"><span class="code-tag" dir="ltr">20605 / 20606</span><span class="free-tag">5 שיעורים בחינם</span></div>
+              <h3>פייתון</h3>
+              <p class="desc">מהיסודות ועד רקורסיה ומבחנים.</p>
+              <div class="actions">
+                <a data-free-hub-link="python" data-track="free_hub_python" href="https://ishay-abakeev.github.io/python-20605-6/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">סיכום ותרגול חינם</a>
+                <button type="button" data-open-free-player="python" data-track="free_sample_python" class="btn btn-green">צפייה בחינם</button>
+                <button type="button" data-focus-course="python" data-track="free_focus_python" class="btn btn-outline">קורס מלא בתשלום</button>
+              </div>
+            </article>
+            <article id="free-card-qa" class="card course-qa">
+              <div class="card-top"><span class="code-tag" dir="ltr">20946</span><span class="free-tag">5 שיעורים בחינם</span></div>
+              <h3>בדיקת תוכנה</h3>
+              <p class="desc">כיסויים, גרפים ומכונות מצבים.</p>
+              <div class="actions">
+                <a data-free-hub-link="qa" data-track="free_hub_qa" href="https://ishay-abakeev.github.io/qa-20946/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">סיכום ותרגול חינם</a>
+                <button type="button" data-open-free-player="qa" data-track="free_sample_qa" class="btn btn-green">צפייה בחינם</button>
+                <button type="button" data-focus-course="qa" data-track="free_focus_qa" class="btn btn-outline">קורס מלא בתשלום</button>
+              </div>
+            </article>
+            <article id="free-card-cyber" class="card course-cyber">
+              <div class="card-top"><span class="code-tag" dir="ltr">20940</span><span class="free-tag">5 שיעורים בחינם</span></div>
+              <h3>אבטחת מידע</h3>
+              <p class="desc">הצפנה, אימות ובקרת גישה.</p>
+              <div class="actions">
+                <a data-free-hub-link="cyber" data-track="free_hub_cyber" href="https://ishay-abakeev.github.io/cyber-security20940/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">סיכום ותרגול חינם</a>
+                <button type="button" data-open-free-player="cyber" data-track="free_sample_cyber" class="btn btn-green">צפייה בחינם</button>
+                <button type="button" data-focus-course="cyber" data-track="free_focus_cyber" class="btn btn-outline">קורס מלא בתשלום</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
 
       <section id="courses-section" class="sec">
         <div class="wrap">
